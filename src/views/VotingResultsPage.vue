@@ -1,9 +1,9 @@
 <template>
-  <div class="gallery">
-    <h2 class="header__h2">
+  <div class="gallery mx-auto w-full max-w-7xl px-4 py-12 text-white sm:px-6 lg:px-8 lg:py-16">
+    <h2 class="header__h2 text-3xl font-bold tracking-tight sm:text-4xl">
       Voting Results
     </h2>
-    <p class="header__p">
+    <p class="header__p mt-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-7 text-white/70 [&>b]:font-semibold [&>b]:text-white">
       Here you can see the outome of the last week's voting. <br><br>
       Total Votes: {{ state.data.totalVotes }} <br>
       Total <b>Fair Enough</b> Votes: {{ state.data.totalFairEnoughVotes }} <br>

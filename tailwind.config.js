@@ -15,6 +15,9 @@ module.exports = {
         "cc-red": "#D82027",
         "cc-yellow": "#FEC560",
         "pussy-red": "#8F6173",
+        "cc-ink": "#0b0a0f",
+        "cc-surface": "#15131c",
+        "cc-teal": "#40C1C7",
       },
       fontFamily: {
         sans: ["Roboto", "roboto"],

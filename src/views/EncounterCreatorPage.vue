@@ -1,8 +1,8 @@
 <template>
-  <div class="flex text-white max-lg:flex-col justify-center">
+  <div class="flex bg-[#0b0a0f] text-white max-lg:flex-col justify-center">
     <!-- left panel - filters -->
-    <div class="self-start lg:sticky top-0 min-w-[25rem] flex justify-center 
-      lg:p-16 h-[100vh] mt-0 bg-[#552026] max-lg:w-full max-lg:h-full max-lg:p-4 max-h-[90vh] overflow-y-auto overflow-x-hidden"
+    <div class="self-start lg:sticky top-0 lg:min-w-[22rem] xl:min-w-[25rem] flex justify-center
+      lg:p-10 h-[100vh] mt-0 bg-[#15131c] border-white/10 lg:border-r max-lg:border-b text-sm leading-relaxed text-white/70 max-lg:w-full max-lg:h-full max-lg:p-6 max-h-[90vh] overflow-y-auto overflow-x-hidden"
     >
       <div v-if="!loggedIn">
           You are not logged in. <br>
@@ -12,11 +12,11 @@
         class="max-w-[18rem]">
           Build your Encounter by selecting Cards for a draw list.
           The AI of the encounter will draw cards exactly in this order.
-        <div class="my-5" v-if="!hqSelected">
+        <div class="my-5 rounded-xl border border-white/10 bg-white/[0.03] p-4 [&::first-line]:font-semibold [&::first-line]:text-cc-yellow" v-if="!hqSelected">
           1. Step - Select HQ <br>
           Use the class filters below to show matching HQs only.
         </div>
-        <div class="my-5" v-if="hqSelected">
+        <div class="my-5 rounded-xl border border-white/10 bg-white/[0.03] p-4 [&::first-line]:font-semibold [&::first-line]:text-cc-yellow" v-if="hqSelected">
           2. Step - Add Cards <br>
           Use the type filters below to show matching Card types only.
         </div>
@@ -27,7 +27,7 @@
           <GalleryFilterImageChooser v-if="!hqSelected" :options="classOptions" />
           <GalleryFilterImageChooser v-if="hqSelected" :options="typeOptions" />
           <div class="">
-            <p>Search for</p>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Search for</p>
             <div class="space-y-4">
               <CCInput
                 v-model="galleryFilters.nameContains"
@@ -50,21 +50,21 @@
     </div>
 
     <!-- middle panel - card selection -->
-    <div class="bg-black lg:w-[75%] py-8 md:p-8 lg:p-16 text-white grow max-h-[90vh] overflow-y-auto overflow-x-hidden">
-      <div class="mx-16">
+    <div class="lg:w-[75%] py-8 px-4 md:p-8 xl:p-12 text-white grow max-h-[90vh] overflow-y-auto overflow-x-hidden">
+      <div class="mx-0 sm:mx-4">
         <div class="relative h-8 flex flex-row justify-between">
           <div class="flex justify-start max-md:hidden md:justify-between">
-            <p class="md:text-xl lg:text-lg xl:text-xl  my-auto">
+            <p class="text-sm text-white/60 my-auto">
               {{ cardList.length }} Results
             </p>
           </div>
           <div>
-            <p class="md:text-4xl lg:text-2xl xl:text-4xl  text-center">
+            <p class="text-2xl xl:text-3xl font-bold tracking-tight text-center">
               Encounter
             </p>
           </div>
           <div class="flex space-x-2">
-            <p class="md:text-xl xl:text-xl lg:text-lg my-auto max-md:hidden">
+            <p class="text-sm text-white/60 my-auto max-md:hidden">
               Sort by
             </p>
             <Dropdown
@@ -80,10 +80,10 @@
             />
           </div>
         </div>
-        <div class="mt-8 h-1 rounded w-full bg-white" />
+        <div class="mt-6 h-px w-full bg-white/10" />
       </div>
       <GalleryComponent
-        class="p-16"
+        class="p-2 sm:p-6 xl:p-10"
         :cards-2per-page="galleryFilters.cardsPerPage"
         :all-card-ids="revertSort ? cardList.toReversed() : cardList"
         @card-clicked="addCardToEncounter"
@@ -92,8 +92,8 @@
 
     <!-- right panel - enter specs -->
     <div
-      class="self-start lg:sticky top-0 min-w-[25rem] flex flex-col justify-start lg:p-14 max-h-[100vh] mt-0 bg-[#552026] 
-            max-lg:w-full max-lg:h-full max-lg:p-4 max-h-[90vh] overflow-y-auto relative"
+      class="self-start lg:sticky top-0 lg:min-w-[22rem] xl:min-w-[25rem] flex flex-col justify-start lg:p-10 max-h-[100vh] mt-0 bg-[#15131c] border-white/10 lg:border-l max-lg:border-t
+            max-lg:w-full max-lg:h-full max-lg:p-6 max-h-[90vh] overflow-y-auto relative"
     >
       <CCInput
         class="my-5"
@@ -105,7 +105,7 @@
         <div v-if="cropImage == ''">
           <label for="dropzone-file">
             <div
-              class="h-[24rem] flex px-24 bg-white bg-opacity-[15%] hover:bg-pink-950 text-white text-opacity-50 text-2xl font-bold border-4 border-gray-100 border-opacity-50"
+              class="h-[24rem] flex justify-center px-6 cursor-pointer rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] text-white/50 text-lg font-medium transition hover:border-cc-yellow/50 hover:bg-white/[0.06] hover:text-white/80"
             >
               <span class="flex items-center">upload image</span>
             </div>
@@ -119,7 +119,7 @@
         </div>
         <img
           v-if="cropImage !== ''"
-          class="h-[24rem] object-scale-down"
+          class="h-[24rem] mx-auto rounded-xl object-scale-down"
           width="300"
           height="400"
           :src="cropImage"
@@ -135,11 +135,11 @@
         </BaseCCButton>
       </div>
       <!-- Added cards section -->
-      <span class="my-4"> Cards added - {{ cardsAdded }}/40 </span>
+      <span class="my-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/50"> Cards added - {{ cardsAdded }}/40 </span>
       <div
         v-for="(item, index) in drawList" :key="item.id" 
       >
-        <div class="flex flex-row w-full h-6 mb-2 select-none cursor-grab"
+        <div class="flex flex-row items-center w-full h-7 mb-1.5 select-none cursor-grab text-sm"
           draggable="true"
           @drop="onDrop($event, index)"
           @dragover.prevent
@@ -147,10 +147,10 @@
           @dragstart="startDrag($event, index)"
           @click="removeCard(index)"
         >
-          <div class="w-6 flex-none bg-transparent">
+          <div class="w-7 flex-none bg-transparent text-white/60">
             {{item.count}}x  
           </div>
-          <div class="flex-1 flex items-center justify-between text-black bg-white items-center w-full p-0 m-0">
+          <div class="flex-1 flex h-full items-center justify-between overflow-hidden rounded-md border border-white/10 text-white bg-white/[0.06] transition hover:border-cc-red/50 hover:bg-white/10 items-center w-full p-0 m-0">
             <!-- Left Section -->
             <div class="flex items-center">
               <img
@@ -159,7 +159,7 @@
               >
             </div>
             <!-- Center Text -->
-            <span class="flex-1 text-center">{{ item.name }}</span>
+            <span class="flex-1 truncate text-center">{{ item.name }}</span>
             <!-- Right Section (Blue Circle + Image) -->
             <div class="flex items-center">
               <div class="w-5 h-5 flex items-center justify-center bg-blue-500 text-white font-bold rounded-full text-sm">
@@ -180,7 +180,7 @@
         @dragenter.prevent>
       </div>
 
-      <div class="h-[100vh] bg-[#552026]"></div>
+      <div class="h-[100vh] bg-transparent"></div>
     </div>
 
   </div>

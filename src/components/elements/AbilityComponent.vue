@@ -2,17 +2,17 @@
   <div class="flex flex-col">
     <div
       id="AbilityComponentInside"
-      class="flex flex-row"
+      class="flex flex-row items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
     > 
       <div
         v-if="ability"
-        class="flex flex-row"
+        class="flex flex-row flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0 flex-1"
       >
         <div
           v-for="(entry, index) in ability.interaction"
           id="interaction"
           :key="index"
-          class="text-[16px] flex flex-row justify-start items-center"
+          class="text-[15px] text-white/85 flex flex-row flex-wrap justify-start items-center gap-1.5"
         >
           <div
             
@@ -61,7 +61,7 @@
           <!-- toggle a bool via click case -->
           <div
             v-else-if="entry.btn.label.slice && entry.btn.label.slice(-1) === '-'"
-            class=""
+            class="rounded-full px-2 text-cc-yellow hover:cursor-pointer hover:bg-white/5"
             @click="showAbilityModal(ability, entry.btn)"
           >
             {{ entry.btn.label }}
@@ -71,7 +71,7 @@
           <div
             v-else-if="entry.btn.type"
             id="btn.label"
-            class="m-2 py-2 px-4 text-[16px] text-normal uppercase bg-transparent hover:bg-white hover:bg-opacity-70 hover:text-[#D82027] border-2 border-gray-300 hover:cursor-pointer"
+            class="my-1 py-1 px-3 text-sm font-medium rounded-full border border-cc-yellow/40 bg-cc-yellow/10 text-cc-yellow transition hover:bg-cc-yellow hover:text-black hover:cursor-pointer"
             @click="showAbilityModal(ability, entry.btn)"
           >
             {{ entry.btn.label }}
@@ -80,7 +80,7 @@
         </div>
       </div>
       <div
-        class="m-2 py-2 px-4 text-[16px] text-center border-2 border-gray-300 bg-transparent cursor-pointer hover:bg-black hover:text-white border-2 border-gray-300"
+        class="shrink-0 my-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-sm text-white/60 cursor-pointer transition hover:border-cc-red/60 hover:bg-cc-red/20 hover:text-white"
         @click="deleteAbility()"
       >
         X

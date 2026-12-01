@@ -5,12 +5,12 @@
     @close="emit('close')"
   >
     <div
-      class="lg:flex justify-center text-white space-y-20 lg:space-y-0 lg:space-x-20 p-6"
+      class="flex flex-col gap-8 text-white lg:flex-row lg:items-start lg:justify-center lg:gap-10"
     >
-      <div>
+      <div class="mx-auto w-full max-w-xs lg:mx-0 lg:w-80 lg:shrink-0">
         <p
           v-if="state.card.FlavourText"
-          class="text-center max-w-xs pb-8 mx-auto"
+          class="text-center max-w-xs pb-6 mx-auto text-sm leading-relaxed text-white/60"
         >
           <i>"{{ state.card.FlavourText }}"</i>
         </p>
@@ -23,12 +23,15 @@
         </div>
       </div>
 
-      <div v-show="!state.isTransferModalVisible">
-        <p class="font-bold text-2xl">
+      <div
+        v-show="!state.isTransferModalVisible"
+        class="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:max-w-sm [&>br]:hidden"
+      >
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
           Advanced Card Information
         </p>
         <br>
-        <p>
+        <p class="mt-3 break-words text-sm leading-7 text-white/70">
           Card id: {{ id }}<br>
           Votepool: {{ state.card.votePool.normalize().pretty() }} <br>
           Status: {{ state.card.status }} <br>
@@ -40,10 +43,10 @@
           <CompactAddressComponent :addr="state.card.artist" />
         </p>
         <br>
-        <p class="font-bold text-2xl">
+        <p class="mt-6 border-t border-white/10 pt-5 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
           Latest Voting Results
         </p>
-        <p>
+        <p class="mt-3 text-sm leading-7 text-white/70">
           Inappropriate Votes: {{ state.card.inappropriateVotes }} <br>
           Underpowered Votes: {{ state.card.underpoweredVotes }} <br>
           Overpowered Votes: {{ state.card.overpoweredVotes }} <br>
@@ -53,7 +56,10 @@
         <br>
       </div>
 
-      <div v-show="!state.isTransferModalVisible">
+      <div
+        v-show="!state.isTransferModalVisible"
+        class="min-w-0 lg:max-w-sm"
+      >
         <KeywordComponent :card="state.card" />
       </div>
 
@@ -66,7 +72,7 @@
 
     </div>
     <div
-      class="flex flex-col lg:flex-row justify-center lg:justify-end space-y-6 lg:space-x-6 lg:space-y-0"
+      class="mt-8 flex flex-col flex-wrap items-center gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-end"
     >
       <router-link :to="{ path: '/cardview/' + props.id }">
         <BaseCCButton

@@ -1,30 +1,30 @@
 <template>
   <div
-    class="relative inline-block text-left rounded hover:cursor-pointer"
+    class="relative inline-block select-none text-left rounded-lg text-sm font-medium ring-1 ring-inset ring-white/15 transition hover:cursor-pointer hover:ring-white/30"
     :class="[
-      ...(isOpen ? ['ring', 'ring-white', 'ring-opacity-100'] : []),
+      ...(isOpen ? ['z-50', '!ring-white/50'] : []),
       getBgColor(type),
       getTextColor(type),
     ]"
     @click="toggleDropdown"
   >
-    <div class="p-1 px-3 flex">
+    <div class="py-1.5 px-3 flex items-center gap-2">
       {{ displayButton() }}
       <img
-        class="w-4 pr-1 rotate-180 my-auto"
+        class="w-3 rotate-180 my-auto opacity-80"
         src="@/assets/figma/Navigation_Triangle.svg"
         alt="navigation triangle"
       >
     </div>
     <ul
       v-if="isOpen"
-      class="absolute z-30 ring ring-white rounded ring-opacity-100 whitespace-nowrap max-h-[50svh] overflow-auto"
+      class="absolute left-0 z-50 mt-2 min-w-full py-1 rounded-xl border border-white/15 shadow-2xl shadow-black/60 whitespace-nowrap max-h-[50svh] overflow-auto"
       :class="[getBgColor(type)]"
     >
       <li
         v-for="(option, idx) in options"
         :key="idx"
-        class="px-2 py-1 hover:bg-white hover:bg-opacity-70 hover:text-cc-red"
+        class="px-3 py-1.5 transition hover:bg-white/10"
         @click="selectOption(option)"
       >
         {{ displayFn(option) }}

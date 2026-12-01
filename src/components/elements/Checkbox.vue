@@ -3,9 +3,9 @@
     <input
       v-model="model"
       type="checkbox"
-      class="bg-white text-cc-red focus:ring-white-sm border-none focus:ring-0"
+      class="h-4 w-4 rounded border-white/25 bg-white/5 text-cc-yellow focus:ring-2 focus:ring-cc-yellow/30 focus:ring-offset-0"
     >
-    <p class="ml-2 inline-block text-white">
+    <p class="ml-2.5 inline-block text-sm text-white/80">
       <slot />
     </p>
   </div>

@@ -1,12 +1,12 @@
 <template>
   <div
     id="galleryWrapper"
-    class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1800px]:grid-cols-5 gap-12 mt-6"
+    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1800px]:grid-cols-5 gap-x-6 gap-y-8 mt-8"
   >
     <div
       v-for="card in state.cards"
       :key="card.id"
-      class="transition duration-500 hover:scale-110 hover:duration-300"
+      class="cursor-pointer transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02]"
       :class="shadowClass(card)"
       @click="emit('cardClicked', card)"
     >
@@ -16,7 +16,7 @@
     </div>
   </div>
 
-  <div class="mt-12 flex flex-row justify-center items-center">
+  <div class="mt-12 mb-4 flex flex-row justify-center items-center">
     <BaseCCButton
       :type="Color.RED"
       @click="load()"

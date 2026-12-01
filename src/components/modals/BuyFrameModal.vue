@@ -1,21 +1,21 @@
 <template>
   <transition name="modal-fade">
-    <div class="modal__backdrop">
+    <div class="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm">
       <div
         aria-describedby="modalDescription"
         aria-labelledby="modalTitle"
-        class="bg-zinc-300 bg-opacity-20 shadow-inner border border-white border-4 border-opacity-50"
+        class="relative m-auto w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-cc-surface text-white shadow-2xl shadow-black/50"
         role="dialog"
       >
         <header
           id="modalTitle"
-          class="modal__header"
+          class="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4 text-lg font-semibold tracking-tight text-white"
         >
           <slot name="header">
             Card Frame Auction
             <button
               aria-label="Close modal"
-              class="px-1 hover:cursor-pointer bg-opacity-20 shadow-inner border border-white border-1 border-opacity-80"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
               type="button"
               @click="close"
             >
@@ -25,10 +25,10 @@
         </header>
         <section
           id="modalDescription"
-          class="modal__body"
+          class="p-6 text-sm text-white/70"
         >
           <slot name="body">
-            <table class="table--buy-scard-frame">
+            <table class="w-full border-separate border-spacing-y-2 text-left">
               <tr>
                 <td>You have:</td>
                 <td>
@@ -59,7 +59,7 @@
                     v-model="state.currentBid"
                     :placeholder="[[state.currentBid]]"
                     size="3"
-                    class="text-black"
+                    class="w-24 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white placeholder-white/30 focus:border-cc-yellow/60 focus:outline-none focus:ring-0"
                     type="text"
                     @keypress="isNumber($event)"
                   >
@@ -69,11 +69,11 @@
             </table>
           </slot>
         </section>
-        <footer class="">
+        <footer class="flex items-center justify-end gap-3 border-t border-white/10 px-6 py-4">
           <slot name="footer" />
           <button
             aria-label="Close modal"
-            class="px-1 hover:cursor-pointer bg-opacity-20 shadow-inner border border-white border-1 border-opacity-80"
+            class="rounded-full bg-cc-yellow px-5 py-2 text-sm font-semibold text-black transition hover:brightness-110"
             type="button"
             @click="buyCardFrame"
           >

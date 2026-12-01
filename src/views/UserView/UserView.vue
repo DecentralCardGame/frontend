@@ -1,13 +1,13 @@
 <template>
   <div
-    class="md:flex bg-black text-white md:space-x-24 justify-center md:px-16 py-16"
+    class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-white md:flex md:gap-8 lg:gap-12"
   >
-    <div class="text-center">
-      <h1 class="md:hidden text-5xl font-bold pb-12">
+    <div class="text-center md:w-[21rem] md:shrink-0 space-y-4">
+      <h1 class="md:hidden text-4xl font-bold tracking-tight pb-4">
         {{ heading }}
       </h1>
-      <div class="py-24">
-        <div class="mx-auto h-64 w-64 relative group">
+      <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-cc-yellow/10 via-white/[0.03] to-white/[0.02] px-5 py-10">
+        <div class="mx-auto h-64 w-64 max-w-full relative group rounded-full ring-1 ring-white/15 ring-offset-4 ring-offset-cc-ink">
           <ProfilePicComponent
             :src="state.img"
             size="64"
@@ -15,13 +15,13 @@
           />
           <button
             v-if="state.userIsUser"
-            class="absolute top-0 left-0 right-0 bottom-0 m-auto w-10 invisible group-hover:visible"
+            class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/60 p-3 ring-1 ring-white/20 backdrop-blur invisible group-hover:visible transition hover:bg-black/80"
             @click="showChooseModal"
           >
             <img
               :src="editImg"
               alt="edit"
-              class="hover:drop-shadow-md"
+              class="w-full"
             >
           </button>
         </div>
@@ -31,9 +31,10 @@
           Council status
         </template>
         <template #body>
-          <p>{{ user.CouncilStatus }}</p>
+          <p class="text-lg font-semibold text-white">{{ user.CouncilStatus }}</p>
           <BaseCCButton
             v-if="state.userIsUser"
+            class="mt-4"
             :type="Color.YELLOW"
             @click="
               CouncilStatus[state.user.CouncilStatus] ==
@@ -52,30 +53,30 @@
           </BaseCCButton>
         </template>
       </UserViewHeadingContainer>
-      <div>
+      <div class="space-y-4">
         <UserViewHeadingContainer v-for="coin in normalizeCoins(coins)">
           <template #heading>
             <a class="uppercase">{{ coin.denom }}</a> Balance
           </template>
           <template #body>
-            {{ coin.amount }}
+            <span class="text-2xl font-bold tracking-tight text-white tabular-nums">{{ coin.amount }}</span>
           </template>
         </UserViewHeadingContainer>
       </div>
     </div>
-    <div class="text-center md:text-left">
-      <h1 class="max-md:hidden text-5xl font-bold pb-12">
+    <div class="mt-4 md:mt-0 flex-1 min-w-0 text-center md:text-left">
+      <h1 class="max-md:hidden text-4xl lg:text-5xl font-bold tracking-tight pb-8">
         {{ heading }}
       </h1>
-      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-16">
-        <UserViewHeadingContainer>
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+        <UserViewHeadingContainer class="[overflow-wrap:anywhere]">
           <template #heading>
             Wallet
           </template>
           <template #body>
-            <b>Address</b> <br>{{ state.addr }}<br>
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Address</b> <br><span class="font-mono text-sm text-white/80">{{ state.addr }}</span><br>
             <br>
-            <b>Alias</b> <br>{{ state.user.alias }}<br>
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Alias</b> <br><span class="text-white">{{ state.user.alias }}</span><br>
             <br>
             <RouterCCButton
               v-if="state.user.earlyAccess?.active"
@@ -86,17 +87,26 @@
             >
               Early Access
             </RouterCCButton>
-            <b v-else>
+            <b
+              v-else
+              class="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/60"
+            >
               No Early Access
             </b>
             <template v-if="state.user.earlyAccess?.active">
-              <p v-if="state.user.earlyAccess?.invitedByUser">
+              <p
+                v-if="state.user.earlyAccess?.invitedByUser"
+                class="mt-3 text-sm text-white/60"
+              >
                 Inviter:
                 <CompactAddressComponent
                   :addr="state.user.earlyAccess?.invitedByUser"
                 />
               </p>
-              <p v-else-if="state.user.earlyAccess?.invitedUser">
+              <p
+                v-else-if="state.user.earlyAccess?.invitedUser"
+                class="mt-3 text-sm text-white/60"
+              >
                 Invited:
                 <CompactAddressComponent
                   :addr="state.user.earlyAccess?.invitedUser"
@@ -110,12 +120,12 @@
             My Cards
           </template>
           <template #body>
-            <b>{{ state.user.ownedCardSchemes.length }} Card Frame{{
+            <b class="block pb-4 text-lg font-semibold text-white">{{ state.user.ownedCardSchemes.length }} Card Frame{{
               state.user.ownedCardSchemes.length == 1 ? "" : "s"
             }}</b>
             <div class="pb-6">
               <p class="pb-3">
-                <b>{{ state.user.ownedPrototypes.length }} {{ "Master Card"
+                <b class="text-lg font-semibold text-white">{{ state.user.ownedPrototypes.length }} {{ "Master Card"
                 }}{{ state.user.ownedPrototypes.length == 1 ? "" : "s" }}</b>
               </p>
               <RouterCCButton
@@ -128,9 +138,9 @@
                 View in gallery
               </RouterCCButton>
             </div>
-            <div class="pb-6">
+            <div class="border-t border-white/10 pt-4">
               <p class="pb-3">
-                <b>{{ state.user.cards.length }} {{ "Card"
+                <b class="text-lg font-semibold text-white">{{ state.user.cards.length }} {{ "Card"
                 }}{{ state.user.cards.length == 1 ? "" : "s" }}</b>
               </p>
               <RouterCCButton
@@ -151,7 +161,7 @@
             Encounters
           </template>
           <template #body>
-            <div class="py-6">
+            <div class="space-y-2">
               <div class="py-1"
                 v-for="(encounter, key) in state.ownEncounters"
                 :key="key">
@@ -195,12 +205,12 @@
           </template>
         </UserViewHeadingContainer>
       </div>
-      <UserViewHeadingContainer class="pt-8">
+      <UserViewHeadingContainer class="mt-6">
         <template #heading>
           Play History
         </template>
         <template #body>
-          <div class="grid gap-8 md:grid-cols-4">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             <UserViewHeadingContainer
               v-for="(match, key) in state.matches"
               :key="key"

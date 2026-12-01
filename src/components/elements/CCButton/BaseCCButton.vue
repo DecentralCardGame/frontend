@@ -2,7 +2,7 @@
   <div>
     <button
       :disabled="diabled"
-      class="rounded shadow-xl shadow-black/25 text-center text-base font-bold font-[roboto] uppercase active:bg-[#552026] active:text-white active:border-0 hover:text-black hover:bg-white hover:border-black hover:border-4 disabled:bg-gray-500"
+      class="inline-flex items-center justify-center rounded-full px-6 text-center text-sm font-semibold tracking-wide shadow-lg shadow-black/30 ring-1 ring-inset ring-white/10 transition duration-150 hover:brightness-110 hover:-translate-y-px active:translate-y-0 active:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:brightness-100"
       :class="[getTextColor(type), getBgColor(type), ...sizeClass]"
       @click="emit('click')"
     >

@@ -1,13 +1,13 @@
 <template>
   <div
-    class="md:flex bg-black text-white md:space-x-24 justify-center md:px-16 py-16"
+    class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-white md:flex md:gap-8 lg:gap-12"
   >
-    <div class="text-center">
-      <h1 class="md:hidden text-5xl font-bold pb-12">
+    <div class="text-center md:w-[21rem] md:shrink-0 space-y-4">
+      <h1 class="md:hidden text-4xl font-bold tracking-tight pb-4">
         {{ heading }}
       </h1>
-      <div class="py-24">
-        <div class="mx-auto h-64 w-64 relative group">
+      <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-cc-yellow/10 via-white/[0.03] to-white/[0.02] px-5 py-10">
+        <div class="mx-auto h-64 w-64 max-w-full relative group rounded-full ring-1 ring-white/15 ring-offset-4 ring-offset-cc-ink">
           <ProfilePicComponent
             :src="state.img"
             size="64"
@@ -15,49 +15,49 @@
           />
           <button
             v-if="state.userIsUser"
-            class="absolute top-0 left-0 right-0 bottom-0 m-auto w-10 invisible group-hover:visible"
+            class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/60 p-3 ring-1 ring-white/20 backdrop-blur invisible group-hover:visible transition hover:bg-black/80"
             @click="showChooseModal"
           >
             <img
               :src="editImg"
               alt="edit"
-              class="hover:drop-shadow-md"
+              class="w-full"
             >
           </button>
         </div>
       </div>
     </div>
-    <div class="text-center md:text-left">
-      <h1 class="max-md:hidden text-5xl font-bold pb-12">
+    <div class="mt-4 md:mt-0 flex-1 min-w-0 text-center md:text-left">
+      <h1 class="max-md:hidden text-4xl lg:text-5xl font-bold tracking-tight pb-8">
         {{ heading }}
       </h1>
-      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-16">
-        <UserViewHeadingContainer>
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+        <UserViewHeadingContainer class="lg:col-span-2 [overflow-wrap:anywhere]">
           <template #heading>
             Wallet
           </template>
           <template #body>
-            <b>Address</b> <br>{{ state.addr }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Address</b> <br>{{ state.addr }}
             <br>
-            <b>Alias</b> <br>{{ state.user.alias }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Alias</b> <br>{{ state.user.alias }}
             <br><br>
-            <b>Zealy ID</b> <br>{{ state.rewards[0].ZealyID }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Zealy ID</b> <br>{{ state.rewards[0].ZealyID }}
             <br>
-            <b>Airdrop</b> <br>{{ state.rewards[0].Airdrop }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">Airdrop</b> <br>{{ state.rewards[0].Airdrop }}
             <br>
-            <b>InGameCredits</b> <br>{{ state.rewards[0].InGameCredits }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">InGameCredits</b> <br>{{ state.rewards[0].InGameCredits }}
             <br>
-            <b>EarlyAccessToGame</b> <br>{{ state.rewards[0].EarlyAccessToGame }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">EarlyAccessToGame</b> <br>{{ state.rewards[0].EarlyAccessToGame }}
             <br>
-            <b>BoosterPacks</b> <br>{{ state.rewards[0].BoosterPacks }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">BoosterPacks</b> <br>{{ state.rewards[0].BoosterPacks }}
             <br>
-            <b>DiscordUsername</b> <br>{{ state.rewards[0].DiscordUsername }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">DiscordUsername</b> <br>{{ state.rewards[0].DiscordUsername }}
             <br>
-            <b>AmbassadorProgramAdvisory</b> <br>{{ state.rewards[0].AmbassadorProgramAdvisory }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">AmbassadorProgramAdvisory</b> <br>{{ state.rewards[0].AmbassadorProgramAdvisory }}
             <br>
-            <b>WLForTheTokenSale</b> <br>{{ state.rewards[0].WLForTheTokenSale }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">WLForTheTokenSale</b> <br>{{ state.rewards[0].WLForTheTokenSale }}
             <br>
-            <b>WLForTheTokenSaleBetterPrice</b> <br>{{ state.rewards[0].WLForTheTokenSaleBetterPrice }}
+            <b class="text-xs font-medium uppercase tracking-wider text-white/45">WLForTheTokenSaleBetterPrice</b> <br>{{ state.rewards[0].WLForTheTokenSaleBetterPrice }}
             <br>
           </template>
         </UserViewHeadingContainer>

@@ -1,22 +1,22 @@
 <template>
-  <div class="min-h-screen bg-pink-950 flex flex-col items-center">
-    <div>
-      <div class="pt-24 pb-4 w-full text-white text-4xl">
+  <div class="min-h-screen bg-cc-ink text-white antialiased flex flex-col items-center">
+    <div class="w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="pt-16 sm:pt-24 pb-8 w-full text-white text-4xl sm:text-5xl font-bold tracking-tight">
         Card Creator
       </div>
 
       <div
         v-if="successScreenVisible"
-        class="w-[60rem] p-8 mb-20 text-white text-center text-xl font-['Roboto'] bg-pussy-red bg-opacity-70 shadow-xl shadow-black/25"
+        class="w-full p-5 sm:p-8 mb-20 text-white text-center text-base rounded-3xl border border-white/10 bg-white/[0.03]"
       >
-        <div class="uppercase font-bold pt-12">
+        <div class="pt-8 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
           Congratulations!
         </div>
-        <div class="p-4">
+        <div class="p-4 text-2xl sm:text-3xl font-bold tracking-tight">
           You successfully {{ mode == Mode.EDIT ? "edited" : "minted" }} your card!
         </div>
         <BaseCCButton
-          class="p-16 pb-60"
+          class="mt-4 mb-8"
           :type="Color.RED"
           @click="successScreenVisible = false"
         >
@@ -26,22 +26,22 @@
 
       <div
         v-else
-        class="w-[60rem] p-8 mb-20 text-white text-center text-xl font-['Roboto'] bg-pussy-red bg-opacity-70 shadow-xl shadow-black/25"
+        class="w-full p-5 sm:p-8 mb-20 text-white text-center text-base rounded-3xl border border-white/10 bg-white/[0.03]"
       >
         <!-- Progress Bar -->
-        <div class="w-10/12 pt-10 pb-6 h-12 mx-auto">
+        <div class="w-10/12 pt-4 pb-10 h-12 mx-auto">
           <div
-            class="bg-red-600 rounded-full h-1 flex items-center justify-between"
+            class="bg-white/10 rounded-full h-0.5 flex items-center justify-between"
           >
             <div
               v-for="(item, idx) in progressBar"
               :key="'activeStep' + idx"
-              class="flex justify-between bg-red-600 rounded-full h-1 items-center relative"
+              class="flex justify-between bg-white/10 rounded-full h-0.5 items-center relative cursor-pointer"
               @click="activeStep = idx"
             >
               <div
                 v-if="item == 'done' || item == 'active'"
-                class="bg-white h-6 w-6 rounded-full shadow flex items-center justify-center -ml-3"
+                class="bg-white h-6 w-6 rounded-full ring-4 ring-cc-yellow/25 flex items-center justify-center -ml-3 transition"
               >
                 <img
                   v-if="item == 'active'"
@@ -51,18 +51,18 @@
               </div>
               <div
                 v-if="item == 'open'"
-                class="bg-red-600 h-6 w-6 rounded-full shadow flex items-center justify-center -ml-3"
+                class="bg-cc-surface border border-white/20 h-6 w-6 rounded-full flex items-center justify-center -ml-3 transition hover:border-cc-yellow/60"
               >
-                <div class="h-3 w-3 bg-red-600 rounded-full" />
+                <div class="h-2 w-2 bg-white/30 rounded-full" />
               </div>
             </div>
           </div>
         </div>
 
         <DefineNavigationButtons>
-          <div class="flex flex-row justify-end space-x-3 pb-6">
+          <div class="flex flex-row items-center justify-end gap-6">
             <NavigateCCButtons
-              class="pr-4 scale-[2]"
+              class="px-2 scale-[2] opacity-80 hover:opacity-100 transition"
               :start="activeStep == 0"
               :end="activeStep == progressBar.length - 1"
               @forward="
@@ -72,7 +72,7 @@
             />
             <BaseCCButton
               v-if="activeStep < progressBar.length - 1"
-              class=""
+              class="ml-2"
               :type="Color.RED"
               @click="
                 activeStep = Math.min(activeStep + 1, progressBar.length - 1)
@@ -88,34 +88,34 @@
           v-if="activeStep == 0"
           class=""
         >
-          <div class="pt-8 p-3 text-s font-bold">
+          <div class="pt-4 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
             CLASSES
           </div>
-          <div class="text-s pb-4">
+          <div class="mt-3 pb-8 text-lg text-white/70">
             Select one or multiple classes for your card.
           </div>
 
-          <div class="flex justify-between px-12">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             <div
               v-for="item in ['Technology', 'Culture', 'Nature', 'Mysticism']"
               :key="'class' + item"
-              class="p-5"
+              class="flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 cursor-pointer select-none transition duration-300 hover:-translate-y-0.5 hover:border-cc-yellow/40 hover:bg-white/[0.06]"
               :class="{ grayscale: !model.Class[item] }"
               @click="model.Class[item] = !model.Class[item]"
             >
               <img
-                class="h-32"
+                class="h-20 sm:h-28 mx-auto rounded-full ring-4 ring-transparent ring-offset-4 ring-offset-cc-ink transition duration-300 pointer-events-none"
                 :class="{
-                  'border-8 border-black rounded-full': model.Class[item],
+                  '!ring-cc-yellow': model.Class[item],
                 }"
                 :src="classIcons[item]"
               >
-              <div class="py-5 text-s font-bold uppercase">
+              <div class="pt-4 text-sm font-semibold tracking-wide">
                 {{ item }}
               </div>
             </div>
           </div>
-          <div class="pr-[4.5rem]">
+          <div class="pt-8">
             <NavigationButtons />
           </div>
         </div>
@@ -125,36 +125,36 @@
           v-if="activeStep == 1"
           class=""
         >
-          <div class="pt-8 p-3 text-s font-bold">
+          <div class="pt-4 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
             TYPE
           </div>
-          <div class="text-s">
+          <div class="mt-3 pb-8 text-lg text-white/70">
             Select the type of card you want.
           </div>
 
-          <div class="flex justify-between px-20">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             <div
               v-for="item in ['Headquarter', 'Entity', 'Action', 'Place']"
               :key="'class' + item"
-              class="py-10"
+              class="flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 cursor-pointer select-none transition duration-300 hover:-translate-y-0.5 hover:border-cc-yellow/40 hover:bg-white/[0.06]"
               @click="model.type = item"
             >
               <img
                 v-show="item == model.type"
-                class="h-32"
+                class="h-20 sm:h-28 mx-auto"
                 :src="typeIcons[item].Off"
               >
               <img
                 v-show="item !== model.type"
-                class="h-32"
+                class="h-20 sm:h-28 mx-auto"
                 :src="typeIcons[item].On"
               >
-              <div class="pt-3 pb-1 text-s font-bold uppercase">
+              <div class="pt-4 text-sm font-semibold tracking-wide">
                 {{ item }}
               </div>
             </div>
           </div>
-          <div class="pr-[4.5rem]">
+          <div class="pt-8">
             <NavigationButtons />
           </div>
         </div>
@@ -162,9 +162,9 @@
         <!-- Card Name -->
         <div
           v-if="activeStep == 2"
-          class="flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="pt-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               id="card"
               :active-step="activeStep"
@@ -173,24 +173,24 @@
               :model="model"
             />
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="pl-12 py-5 justify-center">
-              <div class="py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 NAME
               </div>
-              <div class="py-3 text-s">
+              <div class="mt-3 text-lg text-white/70">
                 Pick a name for your card.
               </div>
-              <div class="mt-3 bg-zinc-300 bg-opacity-20 shadow-inner">
+              <div class="mt-6">
                 <input
                   v-model="model.CardName"
-                  class="py-3 px-2 mx-3 bg-transparent text-white text-opacity-100 text-s focus:border-black border-0 border-solid focus:outline-none focus:ring-0 placeholder-white placeholder-opacity-50"
+                  class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white text-base placeholder:text-white/40 transition focus:border-cc-yellow/60 focus:bg-white/[0.07] focus:outline-none focus:ring-0"
                   placeholder="Coolest Name around here"
                   maxLength="25"
                 >
               </div>
             </div>
-            <div class="pl-[9.4rem]">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -199,17 +199,17 @@
         <!-- Image Upload -->
         <div
           v-if="activeStep == 3"
-          :class="{ 'bg-white bg-opacity-50': dragActive }"
-          class="flex flex-row justify-center"
+          :class="{ 'bg-cc-yellow/10 ring-2 ring-cc-yellow/50': dragActive }"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4 rounded-2xl transition"
           @drop.prevent="onDrop"
           @dragover.prevent="dragActive = true"
           @dragleave.prevent="dragActive = false"
           @paste="onPaste"
         >
-          <div class="pl-[4rem] pt-5 pb-4 h-[26.5rem]">
+          <div class="shrink-0 md:h-[26.5rem]">
             <div v-if="cropImage == ''">
               <label for="dropzone-file">
-                <div class="h-[24rem] flex px-24 bg-white bg-opacity-[15%] hover:bg-pink-950 text-white text-opacity-50 text-7xl font-bold border-4 border-gray-100 border-opacity-50">
+                <div class="h-[24rem] w-[17rem] max-w-full flex justify-center rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] text-white/40 text-7xl font-light cursor-pointer transition hover:border-cc-yellow/50 hover:bg-white/[0.06] hover:text-cc-yellow">
                   <span class="flex items-center">+</span>
                 </div>
                 <input
@@ -222,9 +222,9 @@
             </div>
 
             <div v-if="cropImage !== ''" 
-              class="pt-10 h-[24rem] group relative">
+              class="md:pt-6 md:h-[24rem] group relative">
               <img
-                class="object-fit"
+                class="object-fit rounded-xl h-auto max-w-full max-h-[24rem] w-auto"
                 width="300"
                 height="400"
                 :src="cropImage"
@@ -232,7 +232,7 @@
               >
               <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center opacity-0 group-hover:h-full group-hover:opacity-100 duration-500">              
                 <label for="dropzone-file">
-                  <div class="h-[10rem] w-[10rem] flex px-[3.55rem] bg-white bg-opacity-[15%] hover:bg-opacity-[30%] text-white text-opacity-50 text-7xl font-bold border-4 border-gray-100 border-opacity-50">
+                  <div class="h-[10rem] w-[10rem] flex justify-center rounded-2xl border-2 border-dashed border-white/40 bg-black/50 backdrop-blur-sm text-white/70 text-7xl font-light cursor-pointer transition hover:bg-black/70 hover:text-cc-yellow">
                     <span class="flex items-center">+</span>
                   </div>
                   <input
@@ -245,42 +245,42 @@
               </div>
             </div>
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="pl-12 pr-[4.5rem] py-5 justify-center">
-              <div class="p-3 font-bold text-left">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 ARTWORK
               </div>
-              <div class="pl-3 pb-8 text-left">
+              <div class="mt-3 pb-8 text-lg text-white/70 text-left">
                 Click, drag or paste to upload an artwork. Crop on the next page.
               </div>
-              <div class="p-3 text-left font-bold">
+              <div class="pb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 COPYRIGHT
               </div>
 
               <div
                 v-if="!artistMode"
-                class="flex flex-col"
+                class="flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
               >
-                <div class="px-3 flex flex-row items-start">
+                <div class="flex flex-row items-start">
                   <input
                     id="false"
                     v-model="designateArtist"
-                    class="p-3 border-red-600 text-red-600 text-[20px]"
+                    class="mt-1 h-4 w-4 shrink-0 accent-cc-yellow cursor-pointer"
                     type="radio"
                     checked
                     :value="false"
                   >
-                  <div class="px-3 text-left">
+                  <div class="px-3 text-left text-sm leading-relaxed text-white/80">
                     I hereby confirm that I own the rights to commercially use
                     this artwork.
                   </div>
                 </div>
                 <div class="flex flex-col">
-                  <div class="px-3 flex flex-row">
+                  <div class="flex flex-row items-start">
                     <input
                       id="true"
                       v-model="designateArtist"
-                      class="p-3 border-red-600 text-red-600"
+                      class="mt-1 h-4 w-4 shrink-0 accent-cc-yellow cursor-pointer"
                       type="radio"
                       :value="true"
                       @change="
@@ -288,17 +288,17 @@
                         model.image = '';
                       "
                     >
-                    <div class="px-3 text-left">
+                    <div class="px-3 text-left text-sm leading-relaxed text-white/80">
                       Instead add another artist as a collaborator.
                     </div>
                   </div>
                   <div v-if="designateArtist && !artistMode">
                     <div
-                      class="w-[27.3rem] ml-[2.1rem] mt-3 bg-zinc-300 bg-opacity-20 shadow-inner"
+                      class="ml-7 mt-3"
                     >
                       <input
                         v-model="artistAddress"
-                        class="w-full py-3 px-2 mx-3 bg-transparent text-white text-opacity-100 text-s focus:border-black border-0 border-solid focus:outline-none focus:ring-0 placeholder-white placeholder-opacity-50"
+                        class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white text-base placeholder:text-white/40 transition focus:border-cc-yellow/60 focus:bg-white/[0.07] focus:outline-none focus:ring-0"
                         placeholder="Add the artist's wallet address"
                         maxLength="41"
                       >
@@ -307,7 +307,7 @@
                 </div>
               </div>
             </div>
-            <div class="pr-[4.45rem] justify-end">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -316,11 +316,11 @@
         <!-- Crop Section -->
         <div
           v-if="activeStep == 4"
-          class="pl-[4.2rem] pr-[5.2rem] grid grid-cols-8 grid-rows-7"
+          class="flex flex-col items-center gap-6 lg:gap-0 pt-4 lg:grid lg:grid-cols-8 lg:grid-rows-7 lg:items-stretch"
         >
           <!-- Card Preview -->
           <div
-            class="pr-[1.65rem] pt-[1.25rem] pb-[1.0rem] row-start-1 row-span-6 col-start-1 col-span-3 place-self-start"
+            class="w-64 lg:w-auto lg:pr-[1.65rem] lg:pt-[1.25rem] lg:pb-[1.0rem] lg:row-start-1 lg:row-span-6 lg:col-start-1 lg:col-span-3 lg:place-self-start"
           >
             <CardComponent
               id="card"
@@ -331,13 +331,13 @@
             />
           </div>
 
-          <div class="pl-4 pr-4 text-left row-start-6 col-start-1 col-span-5">
+          <div class="text-sm text-white/60 text-center lg:text-left lg:pt-4 lg:pr-4 lg:row-start-7 lg:col-start-1 lg:col-span-3">
             Drag and scroll in the cropper box on right <br>
             side to adjust image.
           </div>
 
           <!-- Onboard Preview -->
-          <div class="h-12 row-start-1 row-span-6 col-start-4 col-span-2">
+          <div class="lg:h-12 lg:row-start-1 lg:row-span-6 lg:col-start-4 lg:col-span-2">
             <svg
               class=""
               width="168"
@@ -369,9 +369,9 @@
 
           <!-- Cropper -->
           <div
-            class="pt-[1.75rem] pb-[1.75rem] row-start-1 row-span-6 col-start-6 col-span-3"
+            class="w-full max-w-xs lg:max-w-none lg:pt-[1.75rem] lg:pb-[1.75rem] lg:row-start-1 lg:row-span-6 lg:col-start-6 lg:col-span-3"
           >
-            <div class="">
+            <div class="overflow-hidden rounded-xl border border-white/10">
               <cropper
                 class="cropper"
                 :src="cropImage"
@@ -395,7 +395,7 @@
           </div>
 
           <div
-            class="pr-[0.0rem] pt-[0.8rem] row-start-7 row-span-1 col-start-4 col-span-5"
+            class="w-full lg:pt-[0.8rem] lg:row-start-7 lg:row-span-1 lg:col-start-4 lg:col-span-5"
           >
             <NavigationButtons />
           </div>
@@ -404,9 +404,9 @@
         <!-- Flavor -->
         <div
           v-if="activeStep == 5"
-          class="flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="pt-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               id="card"
               :active-step="activeStep"
@@ -415,24 +415,24 @@
               :model="model"
             />
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="pl-12 py-5 justify-center">
-              <div class="py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 FLAVOR
               </div>
-              <div class="py-3 text-s">
+              <div class="mt-3 text-lg text-white/70">
                 Now let's add some spice to your creation.
               </div>
-              <div class="mt-3 bg-zinc-300 bg-opacity-20 shadow-inner">
+              <div class="mt-6">
                 <input
                   v-model="model.FlavourText"
-                  class="w-[95%] py-3 px-2 mx-3 bg-transparent text-white text-opacity-100 text-s focus:border-black border-0 border-solid focus:outline-none focus:ring-0 placeholder-white placeholder-opacity-50"
+                  class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white text-base placeholder:text-white/40 transition focus:border-cc-yellow/60 focus:bg-white/[0.07] focus:outline-none focus:ring-0"
                   placeholder="Quote that represents this card."
                   maxLength="250"
                 >
               </div>
             </div>
-            <div class="pl-[9.4rem]">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -441,9 +441,9 @@
         <!-- Costs and Powers -->
         <div
           v-if="activeStep == 6"
-          class="flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="pt-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               id="card"
               :active-step="activeStep"
@@ -452,9 +452,9 @@
               :model="model"
             />
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="pl-12 pr-[4.5rem] py-5 justify-center">
-              <div class="py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 COSTS AND POWERS
               </div>
 
@@ -463,7 +463,7 @@
                   cardRules.Card.children[getRulesType()] &&
                     cardRules.Card.children[getRulesType()].children.CastingCost
                 "
-                class="h-10"
+                class="flex flex-wrap items-center gap-2 py-3 border-b border-white/10 text-white/80"
               >
                 Casting Cost
                 <Dropdown
@@ -481,21 +481,21 @@
                     cardRules.Card.children[getRulesType()].children
                       .AdditionalCost
                 "
-                class="h-14"
+                class="flex flex-wrap items-center gap-2 py-3 border-b border-white/10 text-white/80"
               >
                 Special Cost:
                 <Dropdown
                   initial="Select Special Cost"
                   :options="getSpecialCostRange()"
                   :display-fn="specialCostLabels"
-                  class="m-2"
+                  class="m-0"
                   @update:model-value="setAdditionalCost($event)"
                 />
                 <span v-if="model.AdditionalCost.DiscardCost">
                   <Dropdown
                     v-model="model.AdditionalCost.DiscardCost.Amount"
                     :options="getGenericCostRange('DiscardCost')"
-                    class="m-2"
+                    class="m-0"
                   />
                   cards from your hand.
                 </span>
@@ -503,7 +503,7 @@
                   <Dropdown
                     v-model="model.AdditionalCost.SacrificeCost.Amount"
                     :options="getGenericCostRange('SacrificeCost')"
-                    class="m-2"
+                    class="m-0"
                   />
                   Entitites.
                 </span>
@@ -511,7 +511,7 @@
                   <Dropdown
                     v-model="model.AdditionalCost.VoidCost.Amount"
                     :options="getGenericCostRange('VoidCost')"
-                    class="m-2"
+                    class="m-0"
                   />
                   cards from your graveyard.
                 </span>
@@ -520,7 +520,7 @@
               <!-- Delay -->
               <div
                 v-if="model.type === 'Headquarter'"
-                class="h-[3rem]"
+                class="flex flex-wrap items-center gap-2 py-3 border-b border-white/10 text-white/80"
               >
                 <b>Delay</b> of Activation:
                 <Dropdown
@@ -536,7 +536,7 @@
                   model.type === 'Entity' &&
                     cardRules.Card.children[getRulesType()]
                 "
-                class="h-[3rem]"
+                class="flex flex-wrap items-center gap-2 py-3 border-b border-white/10 text-white/80"
               >
                 Attack
                 <Dropdown
@@ -551,7 +551,7 @@
                   model.type !== 'Action' &&
                     cardRules.Card.children[getRulesType()]
                 "
-                class="h-[2.5rem]"
+                class="flex flex-wrap items-center gap-2 py-3 border-b border-white/10 text-white/80"
               >
                 Defense
                 <Dropdown
@@ -563,14 +563,14 @@
               <!-- Tags -->
               <div
                 v-if="cardRules.Card"
-                class="h-14"
+                class="flex flex-wrap items-center gap-2 py-3 text-white/80"
               >
                 Tags:
                 <Dropdown
                   v-model="model.Tags[0]"
                   initial="Select 1st"
                   :options="getTags(0)"
-                  class="m-2"
+                  class="m-0"
                   @update:model-value="updateTags"
                 />
                 <Dropdown
@@ -579,12 +579,12 @@
                   initial="Select 2nd"
                   :options="getTags(1)"
                   :display-fn="(x) => (x == '' ? '<remove>' : x)"
-                  class="m-2"
+                  class="m-0"
                   @update:model-value="updateTags"
                 />
               </div>
             </div>
-            <div class="pl-[9.4rem]">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -593,9 +593,9 @@
         <!-- Abilities and Effects -->
         <div
           v-if="activeStep == 7"
-          class="pl-1 pr-[5rem] flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="p-[2rem] pt-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               v-if="!isAbilityModalVisible"
               id="card"
@@ -605,14 +605,14 @@
               :model="model"
             />
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="py-5 justify-center">
-              <div class="py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 ABILITIES AND EFFECTS
               </div>
               <div
                 v-if="isEmpty(abilities)"
-                class="text-right"
+                class="pt-2 text-right text-sm text-white/70"
               >
                 <Checkbox v-model="clearAbilities">
                   Remove all abilities
@@ -620,10 +620,13 @@
               </div>
 
               <div v-if="!clearAbilities">
-                <div class="py-3 text-s">
+                <div class="mt-3 text-lg text-white/70">
                   Click to add abilities or effects to your card.
                 </div>
-                <div id="abiliy container">
+                <div
+                  id="abiliy container"
+                  class="mt-5"
+                >
                   <div
                     v-for="(abilityEntry, index) in abilities"
                     id="ability"
@@ -632,7 +635,7 @@
                   >
                     <AbilityComponent
                       id="AbilityComponent"
-                      class="px-2 mb-3 flex bg-white bg-opacity-[15%] text-white text-opacity-100 font-bold border-4 border-gray-100 border-opacity-50"
+                      class="mb-3 text-white"
                       :abilities="abilities"
                       :ability-prop="abilityEntry"
                       :dialog-prop="abilityDialog"
@@ -643,7 +646,7 @@
                 </div>
                 <div v-if="model.type === 'Action'">
                   <button
-                    class=""
+                    class="rounded-full border border-cc-yellow/40 bg-cc-yellow/10 px-5 py-2 text-sm font-semibold text-cc-yellow transition hover:bg-cc-yellow hover:text-black"
                     type="button"
                     @click="showAbilityModal('root')"
                   >
@@ -656,7 +659,7 @@
                   class=""
                 >
                   <button
-                    class="px-[12.7rem] bg-white bg-opacity-[15%] hover:bg-pink-950 text-white text-opacity-50 text-7xl font-bold border-4 border-gray-100 border-opacity-50"
+                    class="w-full rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] py-3 text-white/40 text-5xl font-light transition hover:border-cc-yellow/50 hover:bg-white/[0.06] hover:text-cc-yellow"
                     type="button"
                     @click="showAbilityModal('root')"
                   >
@@ -676,7 +679,7 @@
                 </div>
               </div>
             </div>
-            <div class="pl-[9.4rem]">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -685,9 +688,9 @@
         <!-- Council Notes -->
         <div
           v-if="activeStep == 8"
-          class="flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="t-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               id="card"
               :active-step="activeStep"
@@ -696,18 +699,18 @@
               :model="model"
             />
           </div>
-          <div class="text-left flex flex-col justify-between">
-            <div class="pl-12 py-5 justify-center">
-              <div class="py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 NOTES TO THE COUNCIL
               </div>
-              <div class="py-3 text-s">
+              <div class="mt-3 text-lg text-white/70">
                 Anything that you believe needs explaining.
               </div>
-              <div class="mt-3 bg-zinc-300 bg-opacity-20 shadow-inner">
+              <div class="mt-6">
                 <input
                   v-model="model.notes"
-                  class="py-3 px-2 mx-3 bg-transparent text-white text-opacity-100 text-s focus:border-black border-0 border-solid focus:outline-none focus:ring-0 placeholder-white placeholder-opacity-50"
+                  class="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white text-base placeholder:text-white/40 transition focus:border-cc-yellow/60 focus:bg-white/[0.07] focus:outline-none focus:ring-0"
                   placeholder="Or some kind words."
                   maxLength="50"
                 >
@@ -716,7 +719,7 @@
               <!-- this only shows to Jannik and should not be available to ordinary users, design is irrelevant here -->
               <span
                 v-if="address == 'cc14km80077s0hch3sh38wh2hfk7kxfau4456r3ej'"
-                class=""
+                class="mt-4 mr-2 inline-block text-sm text-white/60"
               >
                 Balance Anchor
               </span>
@@ -724,10 +727,10 @@
                 v-if="address == 'cc14km80077s0hch3sh38wh2hfk7kxfau4456r3ej'"
                 v-model="model.balanceAnchor"
                 type="checkbox"
-                class=""
+                class="accent-cc-yellow"
               >
             </div>
-            <div class="pl-[9.4rem]">
+            <div class="pt-8">
               <NavigationButtons />
             </div>
           </div>
@@ -736,9 +739,9 @@
         <!-- Submit Section -->
         <div
           v-if="activeStep == 9"
-          class="flex flex-row justify-center"
+          class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8 md:gap-10 pt-4"
         >
-          <div class="pt-5 pb-4 h-[26.5rem]">
+          <div class="h-[26.5rem] shrink-0">
             <CardComponent
               id="card"
               :active-step="activeStep"
@@ -748,27 +751,27 @@
             />
           </div>
 
-          <div class="text-left flex flex-col justify-between">
-            <div class="py-5 flex flex-col items-start">
-              <div class="pl-12 py-3 text-s font-bold">
+          <div class="w-full md:flex-1 min-w-0 text-left flex flex-col justify-between self-stretch">
+            <div class="py-2 w-full flex flex-col items-start">
+              <div class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                 SUMMARY
               </div>
               <div
                 v-if="model.FlavourText !== ''"
-                class="pl-12 min-h-[4rem] text-s italic"
+                class="mt-3 min-h-[4rem] text-lg italic leading-relaxed text-white/70"
               >
                 "{{ model.FlavourText }}"
               </div>
               <div
                 v-else
-                class="h-[4rem]"
+                class="h-4"
               />
 
-              <div class="">
+              <div class="w-full mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <!-- Edit existing card case -->
                 <div v-if="mode == Mode.EDIT">
-                  <div class="pt-[4.55rem] text-right">
-                    <div class="pb-[1.7rem]">
+                  <div class="text-left">
+                    <div class="pb-4 text-white/70">
                       Review and update your card.
                     </div>
 
@@ -779,9 +782,9 @@
                     >
                       Discard Edit
                     </BaseCCButton>
-                    <div class="flex flex-row pt-3 pl-[11.2rem]">
+                    <div class="flex flex-row flex-wrap items-center justify-end gap-6 pt-5">
                       <NavigateCCButtons
-                        class="pr-4 scale-[2]"
+                        class="px-2 scale-[2] opacity-80 hover:opacity-100 transition"
                         :start="activeStep == 0"
                         :end="activeStep == progressBar.length - 1"
                         @forward="
@@ -805,16 +808,16 @@
                 <div v-else>
                   <!-- Enough card frames -->
                   <div v-if="availableCardFrames != 0">
-                    <div class="pt-[8rem] pr-1 text-right">
+                    <div class="text-left text-white/70">
                       <div>Review and mint your card.</div>
-                      <div class="text-base font-bold">
+                      <div class="mt-1 text-sm font-semibold text-cc-yellow">
                         Your available Card Frames: {{ availableCardFrames }}
                       </div>
                     </div>
 
-                    <div class="flex flex-row pt-[3.0rem] pl-[11.2rem]">
+                    <div class="flex flex-row flex-wrap items-center justify-end gap-6 pt-6">
                       <NavigateCCButtons
-                        class="pr-4 scale-[2]"
+                        class="px-2 scale-[2] opacity-80 hover:opacity-100 transition"
                         :start="activeStep == 0"
                         :end="activeStep == progressBar.length - 1"
                         @forward="
@@ -836,28 +839,28 @@
                   <!-- Not enough card frames -->
                   <div
                     v-else
-                    class="flex flex-col items-end"
+                    class="flex flex-col items-stretch"
                   >
-                    <div class="pt-0 pr-1 text-right">
-                      <div class="py-3 text-s uppercase font-bold">
+                    <div class="text-left">
+                      <div class="pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
                         Buy Card Frame
                       </div>
-                      <div class="text-base">
+                      <div class="text-sm leading-relaxed text-white/70">
                         Market price: <b> {{ cardFramePrice }} credits </b>
                         <br>
                         Your credit balance:
                         <b> {{ availableCredits }} credits </b>
                       </div>
                     </div>
-                    <div class="pt-[2rem] pr-1 text-right">
+                    <div class="pt-5 text-left text-white/70">
                       <div>Review and mint your card.</div>
-                      <div class="text-base font-bold">
+                      <div class="mt-1 text-sm font-semibold text-cc-yellow">
                         Your available Card Frames: {{ availableCardFrames }}
                       </div>
                     </div>
-                    <div class="flex flex-row pt-[2.0rem] pl-[11.2rem]">
+                    <div class="flex flex-row flex-wrap items-center justify-end gap-6 pt-6">
                       <NavigateCCButtons
-                        class="pr-4 scale-[2]"
+                        class="px-2 scale-[2] opacity-80 hover:opacity-100 transition"
                         :start="activeStep == 0"
                         :end="activeStep == progressBar.length - 1"
                         @forward="
@@ -1092,6 +1095,9 @@ export default {
               ? "done"
               : "active";
       });
+      if (window.innerWidth < 768) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       if (this.activeStep == 9) {
         this.cardFramesMarketData();
         queryUser();

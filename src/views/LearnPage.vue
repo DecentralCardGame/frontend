@@ -10,7 +10,7 @@
           Visit our GitBook for advanced information!
         </p>
         <br>
-        <a href="https://crowdcontrol-network.gitbook.io/" target="_blank">
+        <a href="https://crowdcontrol-network.gitbook.io/" target="_blank" class="inline-block">
           <BaseCCButton :type="Color.RED"> Open GitBook</BaseCCButton>
         </a>
       </template>

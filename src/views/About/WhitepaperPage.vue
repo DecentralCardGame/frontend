@@ -1,12 +1,12 @@
 <template>
-  <div class="bg-black p-8 text-white justify-center">
-    <div class="mx-auto max-w-[760px]">
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Abstract</h2>
+  <div class="bg-[#0b0a0f] px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-white">
+    <div class="mx-auto max-w-3xl text-base sm:text-[17px] leading-relaxed text-white/70 [&_p]:leading-relaxed [&_strong]:font-semibold [&_strong]:text-white [&_em]:text-white/80 [&_a]:text-cc-yellow [&_a]:underline [&_a]:decoration-cc-yellow/40 [&_a]:underline-offset-4 [&_a]:hover:decoration-cc-yellow [&_li]:marker:text-white/30">
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Abstract</h2>
       <p>The CrowdControl Gaming Chain aims to revolutionize the gaming industry by providing a robust, blockchain-based infrastructure that supports self-developing games. Leveraging the Cosmos technology stack, our platform offers game developers seamless integration with blockchain features, eliminating the need for them to become blockchain experts. This whitepaper details the market landscape, core technology, tokenomics, gameplay mechanics, and governance structures that underpin our innovative ecosystem.</p>
       <br>
       <p>The gaming industry has witnessed exponential growth, but it faces several challenges, such as centralized control, lack of player agency, and limited economic opportunities within games. CrowdControl addresses these issues by introducing a decentralized gaming chain that empowers both developers and players. Our mission is to create a vibrant, self-sustaining gaming ecosystem where game development and player engagement drive mutual growth and innovation.</p>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Introduction</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Introduction</h2>
       <p>The global gaming market is expanding rapidly, driven by increasing mobile gaming penetration, advancements in technology, and a growing demand for interactive entertainment. However, traditional gaming platforms often suffer from centralized control, restricting player ownership and creativity. Blockchain technology offers a solution by enabling decentralized game development, true ownership of in-game assets, and player-driven economies. CrowdControl aims to capitalize on these opportunities by providing a versatile and developer-friendly blockchain platform.</p> <br>
       <p>Currently, many blockchain gaming platforms are being built with the general narrative focusing on NFTs representing game assets. This approach gives ownership to players through these NFTs and enables the trading of these game assets. The main narrative promoting this concept suggests that it allows the movement of these game assets between chains and games. However, we believe this narrative of NFTs being transferable between games is greatly exaggerated. Transferring game items between games was possible in the past and was not widely adopted for valid reasons.</p> <br>
       <p>Moving items between games can be appealing to players, as it provides a head start in a new game, motivating them to try it out. However, players are primarily motivated by the great experiences they had in previous games, which encourage them to try sequels. In contrast, the downsides of transferable items are numerous. The mentioned head start can also be a drawback, as it resembles cheat codes that typically shorten the game experience and remove much of the thrill. Additionally, the game mechanics of two games must be identical. Imagine moving an item from one of the four Diablo games to another; it just does not make sense and cannot work. Even though players perform similar actions in all four games, the game mechanics differ, so a sword has different properties in each game. This can only be resolved if the game mechanics of sequels remain unchanged or if the items have no relevance to game mechanics, such as cosmetic skins. Maintaining identical game mechanics is not an option since evolution in gaming is desired and can only occur by improving game mechanics. Major brands have always adapted to new technology and new trends in player behavior. Understanding these points leads us to conclude that the transfer of game items between games will only work for skins and not meaningful items. For items that have properties affecting game mechanics, we will refer to them as meaningful items from now on. Another reason why game developers might resist this feature is that players who bring their previous items into a game will not buy from the developer. This might be acceptable if the developer is the same for both games, but if a game studio is to be convinced to move their game onto a gaming chain, it can be a significant drawback if their economy is undermined by an already existing economy.</p> <br>
@@ -17,19 +17,19 @@
 
       <p>Web2 games are a very centralized realm. The players and the developers are usually separated, with developers striving to produce engaging games and players spending their time on games they love, giving feedback with their wallets through demand. A third entity is the investors, who fund games that seem promising, trying to anticipate what players will buy. Closing the gap between players and developers is a major opportunity for gaming projects. Blockchain has already revolutionized the investor-user relationship by allowing users to become investors and fund projects they believe have real potential. In essence, consensus is being used, where governance and easy access to investing have removed the barriers of the past that separated users and investors. We think that decentralized consensus has not yet been used to revolutionize gaming. The mechanisms at play are very similar to those already outlined between investors and users. In this sense, the separation between players and developers can be drastically reduced, and we will outline here how this can be achieved.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Cursed Problems in Game Design</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Cursed Problems in Game Design</h2>
       <p>A critical problem for user-generated content is game balance. When players are allowed to create meaningful game assets, they might break the game and prevent others from having fun. The aforementioned games with player-generated content are non-competitive, where players collaborate and play against the environment (PvE). This is why we don’t see player-generated content in League of Legends, World of Warcraft, or Hearthstone. Unsurprisingly, poor game balance is among the most criticized issues in God’s Unchained, one of the major card games in Web3. Unfortunately, poor player feedback and the vast gap between game development and game feedback exacerbate this problem, leaving these games reliant on the constant creation of new content by the developer studio. This issue was described as a Cursed Problem in game design by Alex Jaffe in his GDC talk. He described this problem as unsolved and did not present a solution during his talk.</p> <br>
 
       <p>However, we do see heaps of user-generated custom content in Factorio, Sims, and Minecraft. Solving this problem offers a disruptive advantage for the gaming industry, as games like Factorio, Minecraft, and Sims typically offer 20-40 hours of playtime provided by the game studio, but through player-generated content, this playtime extends into thousands of hours without additional work by the game studio. Making this available for competitive games as well is an opportunity that cannot be missed, and blockchain technology now enables it.</p> <br>
 
       <p>When analyzing custom content, it is clear they rely on user-to-user quality control. Solving the cursed balancing problem will unlock a revolution in game development for both players and developers. Our approach benefits game developers by significantly reducing the amount of work required in the development process while increasing player immersion, as they become part of an interactive process. Bringing consensus to game balance by connecting player feedback can solve this often-observed phenomenon. Using a voting mechanism as the key element would solve the previously described Cursed Problem for both competitive and cooperative games. For a true revolution in gaming, we must <strong>empower the players and lean into their desire to be part of game development.</strong> If only a fraction of the player base, for example, 1%, creates assets, everyone would benefit from unlimited fun and a never-ending stream of new items and other game content.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">How to solve the Cursed Problems</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">How to solve the Cursed Problems</h2>
       <p>A Cursed Problem means there is no single decision that can find the sweet spot between two options without one corrupting the other. These are typical problems in game design. We recommend watching Alex Jaffe’s talk at GDC on this topic, as his explanation is excellent.</p> <br>
 
       <p>In this context, the Cursed Problem is letting players create meaningful content for a game. This is especially problematic for competitive games because players might create content that breaks the game. Players would want to create content that makes them the strongest and best player in the game. Unfortunately, this would ruin the game for themselves, and if their creation can be used in multiplayer, then potentially for everyone. To solve this Cursed Problem, we need to answer questions like:</p> <br>
 
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+       <ul class="my-4 space-y-2 list-disc pl-5">
           <li>Why would anybody put effort into this?</li>
           <li>How will the creation of ridiculously overpowered items be prevented?</li>
           <li>How is the quality of the items and their artwork controlled?</li>
@@ -51,20 +51,20 @@
 
       <p>For our flagship product, the collectible card game, the balancing happens through the mana cost of the cards. For other games, other metrics might make more sense. For example, in shooters, the fire rate of weapons would be adjusted, or in strategy games, the production cost of tanks would be adjusted.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Technology Overview</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Technology Overview</h2>
       <p>CrowdControl is built on the Cosmos technology stack, leveraging its Interchain Security and IBC (Inter-Blockchain Communication) protocols. This allows each game to have its own chain, connected within the largest network of blockchains. Key technologies include:</p> <br>
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+       <ul class="my-4 space-y-2 list-disc pl-5">
         <li><strong>Cosmos SDK</strong>: Enables customizable and modular blockchain development.</li>
         <li><strong>IBC Protocol</strong>: Facilitates seamless asset transfers between chains.</li>
         <li><strong>WASM Modules</strong>: Supports high-performance smart contracts.</li>
       </ul>
       <p>Our infrastructure ensures scalability, security, and interoperability, making it ideal for a diverse range of gaming applications.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Core Features and Technology of the CrowdControl Gaming Chain</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Core Features and Technology of the CrowdControl Gaming Chain</h2>
       <p>To understand the necessary features for a gaming chain, one must have experience in game development. Our gaming chain's features emerged from our own experience building a self-developing collectible card game. The defined items, balancing mechanisms, voting process, and council are all tested and proven elements from our own game.</p> <br>
 
       <p>CrowdControl offers a suite of features designed to meet the needs of game developers and players:</p> <br>
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+       <ul class="my-4 space-y-2 list-disc pl-5">
         <li><strong>Dedicated Game Chains</strong>: Each game operates on its own chain, eliminating the need for developers to set up blockchain infrastructure. Interchain Security ensures robust protection.</li>
         <li><strong>High Transaction Throughput</strong>: Game chains can achieve 1,000 to 10,000 TPS, depending on connected modules.</li>
         <li><strong>Asset Interoperability</strong>: Transfer NFTs and currencies across chains seamlessly. Game chains are connected through IBC, the already proven largest network of blockchains.</li>
@@ -79,7 +79,7 @@
       <p>The best solution is a Layer 1 gaming chain that provides ready-to-use, configurable blockchain solutions where game developers only need to define the interface to the blockchain without becoming blockchain programmers. This means game developers can create their game interface through a web-based GUI and upload JSON files defining the structure of their game assets. With this approach, developers can focus on building games, and the blockchain solution is available from the start with the necessary solutions for trading, crafting, buying, and minting already operational. A game can easily deploy on our blockchain, and once it becomes highly successful with many transactions, it can move onto its own app-specific sub-chain with our validator set. This approach allows a zero-fee solution while still enabling tailored changes later if needed.</p> <br>
 
       <p>Advantages of our Layer 1 solution:</p> <br>
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+       <ul class="my-4 space-y-2 list-disc pl-5">
         <li>Control over fees. Zero fees are possible.</li>
         <li>Fees stay within CrowdControl instead of flowing outward.</li>
         <li>Scalability is not limited.</li>
@@ -90,9 +90,9 @@
       <br>
       <p>Our Layer 1 blockchain is built on the Cosmos tech stack, as it has proven to be highly useful and has become a standard in the blockchain ecosystem. Even though the Cosmos hub itself does not rank in the top 10, the IBC protocol for transferring coins and NFTs between chains has become an industry standard, even for top 10 chains.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Tokenomics</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Tokenomics</h2>
       <p>CrowdControl's tokenomics are designed to incentivize desired behaviors and ensure a sustainable gaming ecosystem. Our two main tokens are:</p> <br>
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+       <ul class="my-4 space-y-2 list-disc pl-5">
         <li><strong>Burning Pitchforks (BPF)</strong>: The staking and governance token representing ownership of the project. Validators secure the chain by staking BPF. Governance decisions are made by BPF holders.</li>
         <li><strong>CrowdCredits (CC)</strong>: In-game currency for trading assets and paying transaction fees. CC is not limited and circulates within game economies, with a portion redirected to stakers.</li>
       </ul>
@@ -100,30 +100,30 @@
 
       <p>The following sections outline the in-game economics from a new player's perspective, detailing their interactions and choices over time.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Pre-account Creation</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Pre-account Creation</h3>
       <p>New players can start a game on mobile or desktop directly with a tutorial, without needing crypto credentials. The game is explained in a guided game vs. AI, though this is open to game developers. Our wallet solution allows for immediate gameplay with blockchain access in the background. Players can later link this ad-hoc account with a real, secure account (Hardware Security Module), minimizing onboarding barriers.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Account Creation and Game Reporting</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Account Creation and Game Reporting</h3>
       <p>After some gameplay, players are prompted to connect their real wallet, either via Keplr Wallet or by creating a new wallet. The hidden wallet is then linked to the real wallet. Game developers decide which transactions are allowed with the hidden wallet. Critical transactions, like transferring items or coins, require the real wallet. Game servers report match outcomes to the blockchain. To report results, a server host must be whitelisted by a governance decision. Players confirm server reports, detecting and disabling manipulated servers. This enables decentralization without burdening game developers.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Voting on Game Items</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Voting on Game Items</h3>
       <p>With voting rights acquired from games, players can vote on items as either overpowered (OP), underpowered (UP), fair enough (FE) or inappropriate (IA).</p> <br>
       <p>Players acquire voting rights from games, allowing them to vote on items as overpowered (OP), underpowered (UP), fair enough (FE), or inappropriate (IA). Voting rights are usually given after a game. Items on trial get increased incentivization, encouraging players to vote on them first. Credits are distributed to voters from a global voting pool. Votes are counted weekly, and items with significant OP or UP votes are nerfed or buffed accordingly. Game designers can adjust these parameters, and balancing can be a mix of voting and algorithmic analysis.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Item Creation</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Item Creation</h3>
       <p>Item creation varies by game. For our CrowdControl collectible card game, new cards are created in a three-step process: drafting, council approval, and set inclusion. Players design the card, a council of five randomly selected players checks the balance, and if approved, the card enters a trial phase where only a few copies exist. If successful, the card becomes permanent and is included in a set. Other games might drop items when enemies are defeated or quests are fulfilled, use microtransactions, or have crafting systems. For instance, MMORPGs can use loot transactions to mint items from predefined classes, and adventure games can define crafting pathways for item creation. These mechanisms allow for diverse item creation methods tailored to different game types.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Combination of Creation Mechanisms</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Combination of Creation Mechanisms</h3>
       <p>Games on the CrowdControl blockchain can combine various item creation mechanisms. For example, player-authored items approved by a council can be sold in shops, dropped in-game, or added to crafting paths. This flexibility allows games to be self-evolving to varying degrees. A game can choose to evolve only in terms of balance through algorithmic analysis and voting or allow players to create and trade items within the game.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Trading</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Trading</h3>
       <p>Players can trade their items, a standard feature in blockchain games. CrowdControl enables small studios to create persistent items, even for single-player games, by leveraging blockchain for item security and trading. This feature allows games that would typically be single-player and lack trading capabilities to incorporate item trading securely.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">The Council</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">The Council</h3>
       <p>The Council, consisting of five active players, reviews new items. Players sign up for the council by locking up collateral. Council members decide to approve, reject, or request revisions for items, using a commit-reveal scheme to prevent cheating. Approved items enter a two-week trial phase. The item’s score, based on player votes, determines its final approval. Council members and the item creator receive rewards if the item is approved. The council process ensures that knowledgeable players help maintain game balance, automating item approval and scaling with the player base.</p> <br>
 
       <p>An active player is anyone who has played the game in the last two weeks. After it starts, the five members must decide among three options:</p> <br>
-      <ol class="max-w-md space-y-1 list-disc pl-5 list-decimal">
+      <ol class="my-4 space-y-2 pl-5 list-decimal">
           <li>The item is rejected.</li>
           <li>The item is approved.</li>
           <li>The item needs revision.</li>
@@ -132,16 +132,16 @@
       <br>
       <p>In the case of a revision, notes must be added to indicate necessary changes. Only this option is visible to other council members, while the other choices are concealed using a commit-reveal scheme on the blockchain. The item author can upload a revised version within 24 hours if a revision is requested. The council votes again, and if the majority favors rejection, the item is discarded. If the majority favors approval or revision, the item moves to the next phase. Council members who consistently make accurate decisions are rewarded from the council treasury, which consists of member collaterals and item creation fees.</p> <br>
 
-      <h3 class="my-2 text-xl font-extrabold leading-none tracking-tight">Item Trial Phase</h3>
+      <h3 class="mt-8 mb-3 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white">Item Trial Phase</h3>
       <p>Approved items enter a two-week trial phase, where their performance is evaluated based on player votes. The score is calculated as follows:</p> <br>
       <p>where <em>mUP</em> are underpowered votes, <em>mFE</em> are fair enough votes, <em>mOP</em> are overpowered votes, and <em>mIA</em> are inappropriate votes. The score <em>s</em> must exceed 0.1 (adjustable via governance) for the item to be approved. Approved items result in council members and the item creator receiving a proportion of the council treasury. If rejected, those who voted to approve lose their fee, and those who voted to reject share the treasury.</p> <br>
       <p>The council mechanism rewards players who understand the game and can identify imbalanced items. It automates the approval process, scales with the player base, and decentralizes item review.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Conclusion and Future Outlook</h2>
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Conclusion and Future Outlook</h2>
       <p>CrowdControl Gaming Chain offers a revolutionary approach to game development and player engagement through blockchain technology. Our platform empowers developers to create dynamic, player-driven games while providing robust security and scalability. Looking ahead, we plan to expand our ecosystem, enhance our technology, and foster a thriving community of developers and players.</p> <br>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">References</h2>
-      <ul class="max-w-md space-y-1 list-disc pl-5">
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">References</h2>
+      <ul class="my-4 space-y-2 list-disc pl-5">
           <li>Cosmos SDK: <a href="#">Link</a></li>
           <li>IBC Protocol: <a href="#">Link</a></li>
           <li>Keplr Wallet: <a href="#">Link</a></li>
@@ -153,8 +153,8 @@
           <li>God’s Unchained. Player Engagement Insights Q2 2022. Available at <a href="https://blog.godsunchained.com/wp-content/uploads/2022/05/Player-Feedback-Insights-Q2-2022-1-compressed.pdf" target="_blank">https://blog.godsunchained.com/wp-content/uploads/2022/05/Player-Feedback-Insights-Q2-2022-1-compressed.pdf</a>.</li>
       </ul>
 
-      <h2 class="my-4 text-3xl font-extrabold leading-none tracking-tight">Glossary</h2>
-       <ul class="max-w-md space-y-1 list-disc pl-5">
+      <h2 class="mt-14 mb-5 border-t border-white/10 pt-10 text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white first:mt-0 first:border-t-0 first:pt-0">Glossary</h2>
+       <ul class="my-4 space-y-2 list-disc pl-5">
           <li><strong>BPF (Burning Pitchforks)</strong>: Staking and governance token.</li>
           <li><strong>CC (CrowdCredits)</strong>: In-game currency.</li>
           <li><strong>Cosmos SDK</strong>: Software development kit for building blockchains.</li>

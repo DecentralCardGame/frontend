@@ -1,12 +1,12 @@
 <template>
   <div
-    class="md:flex bg-black text-white md:space-x-24 justify-center md:px-16 py-16"
+    class="mx-auto w-full max-w-3xl px-4 sm:px-6 py-12 sm:py-16 text-white text-center"
   >
     <div
       v-if="state.invalidCode"
-      class="py-24 text-center"
+      class="mt-8 sm:mt-16 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 sm:px-10 text-center"
     >
-      <div class="py-4">
+      <div class="pb-8 text-lg leading-relaxed text-white/70">
         Unfortunately you have entered this page without Discord code.<br>
         Please identify with your Discord account with the button below:
       </div>
@@ -20,7 +20,10 @@
       v-else
       class="text-center"
     >
-      <div v-if="state.noUserFound">
+      <div
+        v-if="state.noUserFound"
+        class="mt-8 sm:mt-16 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 sm:px-10 text-lg leading-relaxed text-white/70"
+      >
         We are very sorry. <br>
         The user {{ state.discordUser }} does not have any Zealy rewards. <br>
         Maybe you have not entered your Discord account into Zealy <br>
@@ -29,7 +32,7 @@
       <div v-else>
         <div
           v-if="state.noCCAddress"
-          class="py-8"
+          class="mt-8 rounded-2xl border border-cc-yellow/30 bg-cc-yellow/[0.06] px-6 py-8 sm:px-10 leading-relaxed text-white/75"
         >
           You do not have a CrowdControl Address! <br>
           All rewards will be credited to a CC Address. <br>
@@ -43,11 +46,11 @@
           v-else
           class="text-center"
         >
-          <h1 class="md:hidden text-5xl font-bold pb-12">
+          <h1 class="md:hidden text-4xl font-bold tracking-tight pb-6">
             {{ state.user.alias }}
           </h1>
-          <div class="py-24">
-            <div class="mx-auto h-64 w-64 relative group">
+          <div class="py-8 sm:py-10">
+            <div class="mx-auto h-64 w-64 max-w-full relative group rounded-full ring-1 ring-white/15 ring-offset-4 ring-offset-cc-ink">
               <ProfilePicComponent
                 :src="state.img"
                 size="64"
@@ -64,20 +67,20 @@
         </div>
 
         <div class="text-center">
-          <h1 class="max-md:hidden text-5xl font-bold pb-12">
+          <h1 class="max-md:hidden text-4xl lg:text-5xl font-bold tracking-tight pb-8">
             Rewards
           </h1>
           <div>
-            <UserViewHeadingContainer>
+            <UserViewHeadingContainer class="[overflow-wrap:anywhere]">
               <template asdf>
                 Wallet
               </template>
               <template #body>
                 <DefineRewardItem v-slot="{ item, value, isBool = false }">
-                  <div class="p-1">
+                  <div class="py-1">
                     <div
                       v-if="value"
-                      class="p-2 mx-20 font-bold bg-green-400 rounded-full whitespace-nowrap text-nowrap"
+                      class="inline-flex items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-semibold text-emerald-300"
                     >
                       {{ item }}
                       <span
@@ -93,17 +96,17 @@
                     </div>
                     <div
                       v-if="!value && isBool"
-                      class="p-2 mx-20 font-bold bg-red-400 rounded-full whitespace-nowrap text-nowrap line-through"
+                      class="inline-flex items-center justify-center rounded-full border border-cc-red/30 bg-cc-red/10 px-4 py-2 text-sm font-semibold text-red-300/80 line-through"
                     >
                       {{ item }}
                     </div>
                   </div>
                 </DefineRewardItem>
 
-                <b>Address</b> <br>{{ state.addr }} <br>
-                <b>Alias</b> <br>{{ state.user.alias }} <br>
-                <b>Zealy ID</b> <br>{{ state.rewards.ZealyID }} <br>
-                <b>Discord Username</b> <br>{{ state.discordUser
+                <b class="text-xs font-medium uppercase tracking-wider text-white/45">Address</b> <br>{{ state.addr }} <br>
+                <b class="text-xs font-medium uppercase tracking-wider text-white/45">Alias</b> <br>{{ state.user.alias }} <br>
+                <b class="text-xs font-medium uppercase tracking-wider text-white/45">Zealy ID</b> <br>{{ state.rewards.ZealyID }} <br>
+                <b class="text-xs font-medium uppercase tracking-wider text-white/45">Discord Username</b> <br>{{ state.discordUser
                 }}<br><br>
 
                 <RewardItem

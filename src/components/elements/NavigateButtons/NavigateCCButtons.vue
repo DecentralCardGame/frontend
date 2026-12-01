@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-row space-x-1">
+  <div class="flex flex-row gap-1">
     <button
       v-if="!start"
-      class="active:invert"
+      class="flex items-center justify-center rounded-full p-0.5 opacity-80 transition hover:bg-white/10 hover:opacity-100 active:invert"
       @click="emit('backward')"
     >
       <img
@@ -13,7 +13,7 @@
     </button>
     <button
       v-if="!end"
-      class="active:invert"
+      class="flex items-center justify-center rounded-full p-0.5 opacity-80 transition hover:bg-white/10 hover:opacity-100 active:invert"
       @click="emit('forward')"
     >
       <img

@@ -4,7 +4,47 @@
 @tailwind utilities;
 
 :root {
-    background-color:black;
+    background-color: #0b0a0f;
+    color-scheme: dark;
+}
+
+@layer base {
+    body {
+        @apply bg-cc-ink text-white antialiased;
+    }
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+}
+
+/* Shared design language: use these in views instead of one-off styles. */
+@layer components {
+    /* Page structure */
+    .cc-page { @apply mx-auto w-full max-w-7xl px-6 lg:px-8; }
+    .cc-section { @apply py-16 sm:py-24; }
+    .cc-eyebrow { @apply text-sm font-semibold uppercase tracking-[0.2em] text-cc-yellow; }
+    .cc-h1 { @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-white; }
+    .cc-h2 { @apply text-3xl sm:text-4xl font-bold tracking-tight text-white; }
+    .cc-h3 { @apply text-xl font-semibold tracking-tight text-white; }
+    .cc-lead { @apply text-lg leading-relaxed text-white/60; }
+    .cc-muted { @apply text-white/55; }
+    .cc-link { @apply font-medium text-cc-yellow underline-offset-4 hover:underline; }
+
+    /* Surfaces */
+    .cc-card { @apply rounded-2xl border border-white/10 bg-white/[0.03]; }
+    .cc-card-hover { @apply transition duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06]; }
+    .cc-panel { @apply rounded-2xl border border-white/10 bg-cc-surface shadow-2xl shadow-black/40; }
+    .cc-divider { @apply border-white/10; }
+
+    /* Controls */
+    .cc-btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40; }
+    .cc-btn-primary { @apply cc-btn bg-cc-yellow text-black shadow-lg shadow-cc-yellow/20 hover:bg-[#ffd583] focus-visible:outline-cc-yellow; }
+    .cc-btn-secondary { @apply cc-btn border border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10 focus-visible:outline-white; }
+    .cc-btn-danger { @apply cc-btn bg-cc-red text-white shadow-lg shadow-cc-red/20 hover:bg-[#e63a40] focus-visible:outline-cc-red; }
+    .cc-input { @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-white placeholder-white/35 shadow-none transition focus:border-cc-yellow/60 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-cc-yellow/20; }
+    .cc-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/80; }
+    .cc-tab { @apply rounded-full px-4 py-2 text-sm font-medium text-white/60 transition hover:bg-white/5 hover:text-white; }
+    .cc-tab-active { @apply bg-white/10 text-white; }
 }
 ::-webkit-scrollbar {
     width: 10px;
@@ -17,11 +57,11 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #8F6173;
+    background: rgba(255,255,255,0.18);
     border-radius: 5px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-     background: #4E0723; 
+     background: rgba(255,255,255,0.3); 
 }

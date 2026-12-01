@@ -11,7 +11,7 @@
         v-if="isKeplrAvailable"
         class="flex flex-col justify-center"
       >
-        <p class="p-7">
+        <p class="py-6 text-white/65 leading-relaxed">
           You have to sign up first
         </p>
         <vue-hcaptcha
@@ -21,17 +21,17 @@
         />
       </div>
       <div v-else>
-        <p class="p-7">
+        <p class="py-6 text-white/65 leading-relaxed">
           To log in you first need download and install the
           <a
             href="https://www.keplr.app"
-            class="underline"
+            class="font-medium text-cc-yellow underline-offset-4 hover:underline"
           >keplr wallet</a>
           browser extension
         </p>
         <a
           href="https://www.keplr.app/download"
-          class="mx-auto"
+          class="mx-auto inline-block"
         >
           <BaseCCButton :type="Color.TEAL"> Download Keplr</BaseCCButton>
         </a>

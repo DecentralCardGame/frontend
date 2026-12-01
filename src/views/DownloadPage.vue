@@ -9,7 +9,7 @@
       </template>
       <template #content>
         <p>Check out our alpha version and be part of the early development.</p>
-        <div class="flex gap-4 flex-col pt-8">
+        <div class="mx-auto flex w-full max-w-sm flex-col gap-3 pt-8">
           <template v-if="user.earlyAccess?.active">
             <BaseCCButton
               :type="Color.RED"
@@ -28,7 +28,7 @@
             </BaseCCButton>
           </template>
           <template v-else>
-            <p>For Early Access join our Discord</p>
+            <p class="text-sm text-white/60">For Early Access join our Discord</p>
             <LinkCCButton
               :type="Color.TEAL"
               to="https://discord.gg/ZKKbhUs"
@@ -48,11 +48,11 @@
       </template>
       <template #content>
         Insert the wallet address of your friend that you want to play with.
-        <div class="grid grid-cols-2 gap-4 pt-8">
+        <div class="mx-auto grid w-full max-w-md grid-cols-1 gap-3 pt-8 sm:grid-cols-2">
           <CCAddressInput
             v-model="inviteAddress"
             v-model:validated="addressValid"
-            class="text-black col-span-2"
+            class="text-left sm:col-span-2"
           />
           <BaseCCButton
             :type="Color.RED"
