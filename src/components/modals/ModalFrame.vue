@@ -1,7 +1,7 @@
 <template>
-  <div class="fixed top-0 flex h-[100vh] w-full bg-black/50 overflow-scroll">
+  <div class="fixed inset-0 z-50 flex h-[100vh] w-full overflow-y-auto bg-black/70 p-4 backdrop-blur-sm">
     <ModalInner
-      :class="['p-10', 'z-100', 'm-auto'].concat(props.class)"
+      :class="['z-100', 'm-auto'].concat(props.class)"
       :heading="heading"
       @close="emit('close')"
     >

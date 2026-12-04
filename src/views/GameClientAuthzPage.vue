@@ -5,15 +5,17 @@
         Authenticate Gameclient
       </template>
       <template #content>
-        <p><b>Important:</b> Only if you've been prompted by the gameclient</p>
-        <p>to open this page, ELSE close this page!</p>
+        <div class="mx-auto max-w-lg rounded-2xl border border-cc-red/30 bg-cc-red/10 px-5 py-4 text-base text-white/80">
+          <p><b class="text-white">Important:</b> Only if you've been prompted by the gameclient</p>
+          <p>to open this page, ELSE close this page!</p>
+        </div>
         <br>
         <div
           v-if="loggedIn"
           class="flex justify-center"
         >
           <div v-if="state.currentState == CurrentState.NONE">
-            <p>Authenticate gameclient?</p>
+            <p class="text-white">Authenticate gameclient?</p>
             <br>
             <BaseCCButton
               class="text-lg"
@@ -28,16 +30,16 @@
             <img
               alt="loading spinner"
               :src="spinner"
-              class="w-40 p-5"
+              class="mx-auto w-24 p-4"
             >
           </div>
           <div v-else-if="state.currentState == CurrentState.DONE">
-            <p>Gameclient Authenticated!</p>
+            <p class="font-semibold text-cc-teal">Gameclient Authenticated!</p>
             <p>You can now close this page</p>
           </div>
         </div>
         <div v-else>
-          <p>Please log in to authenticate</p>
+          <p class="text-white">Please log in to authenticate</p>
           <SignupComponent />
         </div>
       </template>

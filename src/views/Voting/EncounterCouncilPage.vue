@@ -1,28 +1,31 @@
 <template>
-  <div class="flex flex-col text-lg bg-cc-yellow">
-    <div class="text-center pt-12 pb-6">
-      <p class="text-4xl pb-2">
+  <div class="flex flex-col bg-[#0b0a0f] text-white">
+    <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 pt-14 pb-8 text-center">
+      <p class="pb-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
         Council Encounter
       </p>
-      <p>Make a decision for the card draft below. <br>
+      <p class="text-white/60 leading-relaxed">Make a decision for the card draft below. <br>
       Another player has designed this card. <br>
       Your review is needed to make it a valid card for ranked play!</p>
     </div>
-    <div class="bg-black text-white flex justify-center">
-      <div class="p-8">
+    <div class="flex justify-center px-4 sm:px-6 text-white">
+      <div class="w-full max-w-4xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
         <div
           v-if="!loggedIn"
           class="text-center"
         >
-          <p class="pb-4">
+          <p class="pb-5 text-white/70">
             To vote on cards you have to <b>login</b> first!
           </p>
           <RouterCCButton :to="{ name: 'Login' }">
             Login
           </RouterCCButton>
         </div>
-        <div v-else-if="current">
-          <div class="w-64 inline-block align-top mr-12">
+        <div
+          v-else-if="current"
+          class="flex flex-col-reverse items-center gap-8 md:flex-row md:items-start md:justify-center"
+        >
+          <div class="w-full md:w-64 shrink-0 rounded-xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed text-white/60 [&_b]:font-semibold [&_b]:text-white">
             <p>
               <b>{{ state.currentCard.CardName }}</b><br>
               <i v-if="state.currentCard.FlavourText">
@@ -36,15 +39,18 @@
             <br>
             <keyword-component :keywords="state.currentCard.Keywords" />
           </div>
-          <div class="inline-block">
+          <div class="max-w-full">
             <CardComponent
               :model="state.currentCard"
-              class="h-[35rem]"
+              class="h-[28rem] sm:h-[35rem] max-w-full"
             />
           </div>
         </div>
-        <div v-else-if="!cardsLeft.length && !isEmpty">
-          <p class="pb-4">
+        <div
+          v-else-if="!cardsLeft.length && !isEmpty"
+          class="text-center"
+        >
+          <p class="pb-5 text-white/70">
             To make your votes take effect, you have to send them to the chain.
           </p>
           <BaseCCButton @click="sendToChain()">
@@ -55,7 +61,7 @@
     </div>
     <div
       v-if="cardsLeft.length"
-      class="flex justify-center flex-wrap gap-4 py-12"
+      class="flex justify-center flex-wrap gap-3 px-4 py-10 sm:py-12"
     >
       <SmallCCButton
         v-for="(elem, idx) in [

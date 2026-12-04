@@ -5,15 +5,15 @@
   >
     <input
       v-model="model"
-      class="bg-zinc-300 bg-opacity-20 shadow-inner p-2 bg-transparent text-opacity-100 border-0 focus:outline-none focus:ring-0 placeholder-opacity-50"
+      class="cc-input"
       :placeholder="placeholder"
       :maxlength="maxLength"
     >
-    <div class="text-sm pl-2">
-      <p class="text-gray-400">
+    <div class="text-xs pl-1 pt-1.5 space-y-0.5">
+      <p class="text-white/45">
         {{ infoText }}
       </p>
-      <p class="text-cc-red font-bold">
+      <p class="text-red-400 font-medium">
         {{ errorText }}
       </p>
     </div>

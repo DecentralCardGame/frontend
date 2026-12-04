@@ -20,7 +20,7 @@ export const getBgColor = (t: Color) => {
     case Color.RED:
       return "bg-cc-red";
     case Color.PUSSYRED:
-      return "bg-pussy-red";
+      return "bg-cc-surface";
   }
 };
 

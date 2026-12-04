@@ -1,14 +1,17 @@
 <template>
-  <div class="bg-black text-white font-normal font-['Roboto']">
+  <div class="border-t border-white/10 bg-cc-ink text-white font-normal">
     <div
-      class="pt-10 text-center text-base font-bold underline uppercase space-y-2"
+      class="pt-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/50"
     >
-      <button @click="scrollup">
+      <button
+        class="group inline-flex flex-col items-center gap-2 rounded-full px-4 py-2 transition hover:text-white"
+        @click="scrollup"
+      >
         <div class="flex justify-evenly">
           <img
             :src="triangle"
             alt="navigation triangle"
-            class="w-3"
+            class="w-3 opacity-60 transition group-hover:-translate-y-0.5 group-hover:opacity-100"
           >
         </div>
         <div class="flex justify-evenly">
@@ -18,10 +21,10 @@
     </div>
 
     <div
-      class="p-12 flex flex-wrap flex-row text-white text-base justify-evenly"
+      class="mx-auto flex max-w-7xl flex-row flex-wrap justify-evenly gap-x-16 px-6 py-12 text-sm text-white/60 lg:px-8"
     >
-      <div class="p-5 flex-row space-y-5">
-        <div class="text-3xl font-bold">
+      <div class="p-5 flex-row space-y-3 [&_a:hover]:text-white [&_a]:transition">
+        <div class="pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
           Pages
         </div>
         <div>
@@ -59,8 +62,8 @@
         </div>
       </div>
 
-      <div class="p-5 flex flex-col space-y-5">
-        <div class="text-3xl font-bold">
+      <div class="p-5 flex flex-col space-y-3 [&_a:hover]:text-white [&_a]:transition">
+        <div class="pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
           Social
         </div>
 
@@ -78,7 +81,7 @@
                 >
                 <img
                   src="@/assets/icon/discord.png"
-                  class="inline max-h-4"
+                  class="inline max-h-4 opacity-70"
                   alt="Discord logo"
                 >
               </picture>
@@ -101,7 +104,7 @@
                 >
                 <img
                   src="@/assets/icon/twitter-x.png"
-                  class="inline max-h-4"
+                  class="inline max-h-4 opacity-70"
                   alt="Twitter X logo"
                 >
               </picture>
@@ -124,7 +127,7 @@
                 >
                 <img
                   src="@/assets/icon/github.png"
-                  class="inline max-h-4"
+                  class="inline max-h-4 opacity-70"
                   alt="Github logo"
                 >
               </picture>
@@ -143,7 +146,7 @@
                 >
                 <img
                   src="@/assets/icon/telegram.png"
-                  class="inline max-h-4"
+                  class="inline max-h-4 opacity-70"
                   alt="Github logo"
                 >
               </picture>

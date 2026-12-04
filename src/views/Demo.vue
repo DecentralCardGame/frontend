@@ -1,12 +1,12 @@
 <template>
-  <div class="LogoBox flex text-center justify-center p-80">
-    <div>
+  <div class="LogoBox flex text-center justify-center bg-cover bg-center px-4 py-24 sm:py-32 text-white">
+    <div class="flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-white/10 bg-[#0b0a0f]/80 p-6 sm:p-10 backdrop-blur">
       <img
         :src="logoBig"
         alt="big cc logo"
-        class="box-shadow-2xl"
+        class="w-full max-w-sm"
       >
-      <p class="text-xl font-lg">
+      <p class="pb-4 text-lg text-white/70">
         A collectible card game made by players.
       </p>
       <BaseCCButton
@@ -53,7 +53,7 @@
       />
       <br>
       <br>
-      <p class="text-white">
+      <p class="text-white/70">
         {{ test }}
       </p>
       <br>

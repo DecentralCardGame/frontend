@@ -1,14 +1,17 @@
 <template>
-  <div v-if="state.keywordDescriptions.length > 1">
+  <div
+    v-if="state.keywordDescriptions.length > 1"
+    class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left"
+  >
     <p 
-      class="font-bold text-2xl">
+      class="text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
       Used Keywords
     </p>
     <br>
     <div
       v-for="(keyword, index) in state.keywordDescriptions"
       :key="index"
-      class="Keywords"
+      class="Keywords border-t border-white/10 py-3 text-sm leading-relaxed text-white/70 first-of-type:border-t-0"
     >
       <p class="font-bold">
       </p>

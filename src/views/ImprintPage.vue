@@ -1,5 +1,6 @@
 <template>
-  <div class="article-temp text-white">
+  <div class="bg-[#0b0a0f] px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+  <div class="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-10 text-[15px] sm:text-base leading-relaxed text-white/70 break-words [&_b]:mt-6 [&_b]:inline-block [&_b]:text-lg [&_b]:font-semibold [&_b]:tracking-tight [&_b]:text-white">
     The website is based in Germany and the owner is german, so the legal information will be given in german. However for interested visitors here are some basic infos in english: <br>
     The backend of this website will only store your E-Mail, your password (encrypted) and your mnemonic (encrypted). We cannot recover your mnemonic, we can only reset your password. We will not sell or give away your E-Mail address in any way.
     All other information is stored on the blockchain. The blockchain is currently a testnet, so data will be removed from time to time. Don't upload copyright infringements for cards, we will remove them as fast as possible.
@@ -28,6 +29,7 @@
     2. Funktionen in unserem Angebot: Erstellen und Bewerten von Karten. Unsere Webseite ermöglicht es dir Spielkarten zu erzeugen, indem du alle Eigenschaften der Karte definierst und ein Bild hochlädst. Diese Daten werden an die Blockchain übermittelt, falls die Blockchain deinen Kartenvorschlag annimmt, werden die Daten gespeichert und können in der Gallery eingesehen werden. Beim Bewerten von Karten gibst du eine Stimme ab, diese Stimme wird in der Blockchain gezählt und ggf. zu einer Anpassung einer Karte führen. Alle Interaktionen mit der Blockchain finden pseudonymisiert statt. D.h. wenn du deine Adresse nicht preis gibst, kann kein Bezug zu dir hergestellt werden. Deine Adresse wird aus deinem Mnemonic erzeugt, der zufällig generiert wird, wenn du einen Account erstellst. Du kannst alternativ einen Mnemonic eintragen. Dieser Mnemonic gibt dir die volle Kontrolle über deine Karten und entspricht dem "Passwort" für deine Adresse in der Blockchain. Wir speichern diesen Mnemonic nicht. Schreib ihn dir auf und verwahre ihn sicher.  <br>
     3. Auskunftsrechte fuer den Datenschutz: Nach dem Bundesdatenschutzgesetz hast Du ein Recht auf unentgeltliche Auskunft ueber Deine gespeicherten Daten sowie gegebenenfalls ein Recht auf Berichtigung, Sperrung, Loeschung bzw. Widerruf der Einwilligung zur zukuenftigen Verwendung dieser Daten. Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Deiner personenbezogenen Daten, bei Auskuenften, Berichtigung, Sperrung oder Loeschung von Daten sowie Widerruf etwaiger erteilter Einwilligungen wende Dich bitte per E-Mail oder Brief an: patrick.wieth@googlemail.de Patrick Wieth Eschollbrücker Straße 28a 64283 Darmstadt <br>
     4. Aenderung der Datenschutzerklaerung: Wir behalten uns vor, diese Datenschutzerklaerung kuenftig zu aendern. Du solltest daher bei der Nutzung unseres Angebotes regelmaeßig die Datenschutzerklaerung einsehen. <br>
+  </div>
   </div>
 </template>
 

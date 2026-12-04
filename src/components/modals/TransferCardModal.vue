@@ -1,26 +1,26 @@
 <template>
-  <div>
-    <p class="font-bold text-2xl">
+  <div class="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed text-white/70 [&>br]:hidden">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-cc-yellow">
       Transfer Card
     </p>
     <br>
     This will transfer the Card Prototype to someone else permanently
     <div
-      class="w-[27.3rem] ml-[2.1rem] mt-3 bg-zinc-300 bg-opacity-20 shadow-inner"
+      class="mt-4 w-full"
     >
       <input
         v-model="state.recipient"
-        class="w-full py-3 px-2 mx-3 bg-transparent text-white text-opacity-100 text-s focus:border-black border-0 border-solid focus:outline-none focus:ring-0 placeholder-white placeholder-opacity-50"
+        class="cc-input w-full"
         placeholder="Add the receiver's wallet address"
         maxLength="41"
       >
     </div>
     <div v-if="!state.validAddress"
-      class="ml-[2.1rem]">
+      class="mt-2 text-xs font-medium text-red-400 [&>br]:hidden">
       <br>
       ADDRESS IS INVALID
     </div>
-    <div class="mt-3 ml-[2.1rem]">
+    <div class="mt-5">
       <BaseCCButton
         :type="Color.RED"
         @click="transfer()"

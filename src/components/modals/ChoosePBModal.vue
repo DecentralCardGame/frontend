@@ -4,15 +4,16 @@
     class="max-w-[100rem]"
     @close="emit('close')"
   >
-    <div class="overflow-y-auto flex flex-wrap gap-8 max-h-[50rem] m-16">
+    <div class="mb-6 flex max-h-[60vh] flex-wrap justify-center gap-4 overflow-y-auto p-3 sm:gap-6">
       <ProfilePicComponent
         v-for="obj in state.images"
         :key="obj.id"
         :src="obj.img"
         size="40"
+        class="cursor-pointer ring-1 ring-white/10 transition duration-200 hover:scale-105 hover:ring-white/40"
         :class="
           ['w-40', 'h-40'].concat(
-            obj.id == state.choosen ? ['border-cc-red', 'border-8'] : [],
+            obj.id == state.choosen ? ['!ring-4 !ring-cc-red', 'ring-offset-4 ring-offset-cc-surface'] : [],
           )
         "
         :alt="'Pic' + obj.id"

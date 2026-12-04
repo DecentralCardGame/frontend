@@ -1,5 +1,6 @@
 <template>
   <div
+    class="bg-white/5"
     :class="[
       'overflow-hidden',
       'rounded-full',
@@ -9,7 +10,7 @@
   >
     <img
       :src="src"
-      class="-pt-[10%] w-full object-contain"
+      class="h-full w-full object-cover object-top"
       :alt="alt"
     >
   </div>

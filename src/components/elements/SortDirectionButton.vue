@@ -1,15 +1,15 @@
 <template>
-  <div class="space-y-2">
+  <div class="flex flex-col items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2 py-1.5">
     <img
       :src="model ? triangleRed : triangle"
       alt="arrow up"
-      class="rotate-0 w-5 hover:scale-110"
+      class="rotate-0 w-3.5 cursor-pointer opacity-90 transition hover:scale-110 hover:opacity-100"
       @click="model = true"
     >
     <img
       :src="model ? triangle : triangleRed"
       alt="arrow down"
-      class="rotate-180 w-5 hover:scale-110"
+      class="rotate-180 w-3.5 cursor-pointer opacity-90 transition hover:scale-110 hover:opacity-100"
       @click="model = false"
     >
   </div>

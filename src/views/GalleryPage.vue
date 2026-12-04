@@ -1,11 +1,11 @@
 <template>
-  <div class="flex text-white max-lg:flex-col justify-center">
+  <div class="mx-auto flex w-full max-w-[120rem] gap-6 px-4 py-6 text-white sm:px-6 lg:gap-8 lg:px-8 lg:py-10 max-lg:flex-col">
     <div
-      class="self-start lg:sticky top-0 min-w-[25rem] flex justify-center my-auto h-[100vh] mt-0 bg-[#552026] 
-            max-lg:w-full max-lg:h-full max-lg:p-4 max-h-[90vh] max-h-[80vh] overflow-y-auto overflow-x-hidden"
+      class="relative z-10 self-start w-full lg:w-80 lg:shrink-0 rounded-2xl border border-white/10 bg-white/[0.03]
+            p-5 sm:p-6"
     >
       <div class="">
-        <div class="flex flex-row justify-center items-center lg:invisible max-lg:pt-2 max-lg:pb-6">
+        <div class="flex flex-row justify-center items-center lg:hidden">
           <BaseCCButton
             :type="Color.RED"
             @click="filtersVisible = !filtersVisible"
@@ -15,17 +15,19 @@
         </div>
         <div
           v-if="filtersVisible"
-          class="space-y-6 justify-self-center"
+          class="space-y-6 max-lg:mt-6"
         >
 
           <GalleryFilterImageChooser :options="classOptions" />
           <Checkbox v-model="galleryFilters.multiClass">
             exclusive class matching
           </Checkbox>
+          <div class="border-t border-white/10" />
           <GalleryFilterImageChooser :options="typeOptions" />
+          <div class="border-t border-white/10" />
           <div class="">
-            <p>Search for</p>
-            <div class="">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Search for</p>
+            <div class="[&>br]:hidden space-y-1">
               <CCInput
                 v-model="galleryFilters.nameContains"
                 placeholder="name"
@@ -56,7 +58,8 @@
           >
             My Cards
           </Checkbox>
-          <div class="space-y-4">
+          <div class="border-t border-white/10" />
+          <div class="flex flex-col items-start gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/40 [&>br]:hidden [&>*:first-child]:mb-3 [&>*]:normal-case [&>*]:tracking-normal">
             Rarity:
             <Dropdown
               v-model="galleryFilters.rarity"
@@ -94,21 +97,21 @@
       </div>
     </div>
 
-    <div class="bg-black lg:w-[75%] py-8 md:p-8 lg:p-16 text-white grow max-h-[90vh] overflow-y-auto">
-      <div class="mx-16">
-        <div class="relative h-8 flex flex-row justify-between">
-          <div class="flex justify-center max-md:hidden md:justify-between">
-            <p class="md:text-xl lg:text-lg xl:text-xl  my-auto">
+    <div class="min-w-0 grow max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-white sm:p-6 lg:p-8">
+      <div class="">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-4">
+          <div class="flex items-center max-md:hidden">
+            <p class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/60">
               {{ cardList.length }} Results
             </p>
           </div>
-          <div>
-            <p class="md:text-4xl lg:text-2xl xl:text-4xl  text-center">
+          <div class="order-first">
+            <p class="text-3xl font-bold tracking-tight sm:text-4xl">
               Gallery
             </p>
           </div>
-          <div class="flex space-x-2">
-            <p class="md:text-xl xl:text-xl lg:text-lg my-auto max-md:hidden">
+          <div class="ml-auto flex items-center gap-3">
+            <p class="my-auto text-xs font-semibold uppercase tracking-[0.2em] text-white/40 max-md:hidden">
               Sort by
             </p>
             <Dropdown
@@ -124,7 +127,7 @@
             />
           </div>
         </div>
-        <div class="mt-8 h-1 rounded w-full bg-white" />
+        <div class="mt-6 w-full border-t border-white/10" />
       </div>
         <GalleryComponent
           :cards-2per-page="galleryFilters.cardsPerPage"

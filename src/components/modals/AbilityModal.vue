@@ -1,21 +1,21 @@
 <template>
   <transition name="modal-fade">
-    <div class="">
+    <div class="mt-3">
       <div
         aria-describedby="modalDescription"
         aria-labelledby="modalTitle"
-        class="px-6 bg-zinc-300 bg-opacity-20 shadow-inner border border-white border-4 border-opacity-50"
+        class="rounded-2xl border border-white/10 bg-cc-surface p-4 sm:p-6 text-white shadow-xl shadow-black/30"
         role="dialog"
       >
         <header
           id="modalTitle"
-          class="p-4"
+          class="flex items-center justify-between gap-4 pb-4 text-lg font-semibold tracking-tight"
         >
           <slot name="header">
             {{ dialog.title }}
             <span
               aria-label="Close modal"
-              class="ml-[32.8rem] px-2 hover:cursor-pointer bg-opacity-20 shadow-inner border border-white border-2 border-opacity-80"
+              class="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-base font-normal text-white/60 transition hover:cursor-pointer hover:border-white/30 hover:bg-white/10 hover:text-white"
               type="button"
               @click="close"
             >
@@ -25,28 +25,29 @@
         </header>
         <section
           id="modalDescription"
-          class="flex flex-wrap flex-row justify-start"
+          class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
           <slot name="body">
             <!-- {{ dialog.description }} -->
             <div
               v-for="(option, index) in filterClasses(dialog.options)"
               :key="index"
-              class="w-1/3 flex flex-col justify-center items-center rounded-sm text-black"
+              class="flex flex-col text-white"
             >
-              <div class="">
-                <div class="p-2 m-2 bg-white bg-opacity-80">
+              <div class="h-full">
+                <div class="h-full rounded-xl border border-white/10 bg-white/[0.03] p-3 transition hover:border-cc-yellow/40 hover:bg-white/[0.06]">
                   <input
                     v-if="dialog.type === 'boolean'"
                     id="index"
                     v-model="option.value"
                     :value="option.name"
                     type="checkbox"
+                    class="h-4 w-4 align-middle accent-cc-yellow"
                   >
                   <button
                     v-if="dialog.type === 'enum'"
                     aria-label="Close modal"
-                    class=""
+                    class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-left text-sm font-medium"
                     type="button"
                     @click="
                       selected = option;
@@ -54,11 +55,14 @@
                     "
                   >
                     <img
-                      class=""
+                      class="h-8 w-8 invert opacity-90"
                       :src="getIcon(option)"
                     >
                     {{ option.name }}
-                    <span v-if="option.description">
+                    <span
+                      v-if="option.description"
+                      class="w-full text-xs font-normal text-white/60"
+                    >
                       {{ option.description }}
                     </span>
                   </button>
@@ -69,14 +73,14 @@
                     v-model="selectedString"
                     aria-label="string select"
                     placeholder="enter text"
-                    style="display: inline; color: black; height: 50px"
+                    class="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-white placeholder:text-white/40 focus:border-cc-yellow/60 focus:outline-none"
                   >
 
                   <!-- This is the standard case -->
                   <button
                     v-if="dialog.type === 'interface' || dialog.type === 'root'"
                     aria-label="Close modal"
-                    class=""
+                    class="h-full w-full rounded-lg text-white"
                     type="button"
                     @click="
                       selected = option;
@@ -84,15 +88,15 @@
                     "
                   >
                     <div
-                      class="flex flex-col items-center aspect-square justify-evenly"
+                      class="flex flex-col items-center justify-start gap-2 py-2 text-center"
                     >
-                      <div class="w-9">
+                      <div class="w-9 invert opacity-90">
                         <img :src="getIcon(option)">
                       </div>
-                      <div class="font-bold h-9 text-[20px] place-content-center">
+                      <div class="text-lg font-semibold leading-tight">
                         {{ option.name }}
                       </div>
-                      <div class="min-w-[11.5rem] leading-5 text-[16px] place-content-start">
+                      <div class="text-sm leading-snug text-white/60">
                         {{ option.description }}
                       </div>
                     </div>
@@ -105,7 +109,7 @@
                         dialog.type !== 'enum'
                     "
                     for="index"
-                    class="text-s"
+                    class="ml-2 align-middle text-sm text-white/80"
                   >
                     {{ option.name }}
                   </label>
@@ -113,15 +117,18 @@
               </div>
             </div>
             <div>
-              <span v-if="dialog.type === 'int'"> {{ selectedCount }} </span>
+              <span
+                v-if="dialog.type === 'int'"
+                class="text-white/70"
+              > {{ selectedCount }} </span>
             </div>
           </slot>
         </section>
-        <footer class="">
+        <footer class="flex justify-end pt-4">
           <button
             v-if="dialog.type !== 'interface' && dialog.type !== 'root'"
             aria-label="Close modal"
-            class="text-s"
+            class="rounded-full bg-cc-yellow px-5 py-2 text-sm font-semibold text-black transition hover:bg-[#ffd583]"
             type="button"
             @click="addAbility"
           >

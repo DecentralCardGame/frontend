@@ -1,12 +1,12 @@
 <template>
-  <div class="bg-black flex justify-center h-[80vh]">
-    <div class="my-auto" />
+  <div class="bg-[#0b0a0f] flex flex-col items-center justify-center min-h-[70vh] px-4 py-20 text-white">
+    <div class="hidden" />
     <HeadingContentComponent heading-class="text-[#FEC560]">
       <template #heading>
         Stay Tuned
       </template>
       <template #content>
-        <p class="text-white">
+        <p class="text-white/65">
           We are rebranding!<br>
           In the meantime, join our community on Discord!
         </p>

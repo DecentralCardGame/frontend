@@ -1,8 +1,11 @@
 <template>
-  <div id="content">
+  <div
+    id="content"
+    class="flex min-h-screen flex-col"
+  >
     <PageHeader />
     <PageMenu />
-    <main>
+    <main class="flex-1 min-h-[calc(100svh-4rem)]">
       <component :is="subLayout">
         <router-view />
       </component>

@@ -1,60 +1,62 @@
 <template>
-  <div class="article-temp width-temp bg-black">
-    <div class="flex flex-col md:grid grid-cols-9 mx-auto text-white">
-      <div v-for="(section, index) in sections" :key="index"
-        class="flex md:contents"
-        :class="{ 'flex-row-reverse': index%2==0 }">
-        <!-- left -->
-        <div v-if="index%2==0"
-          class="bg-red-600 col-start-1 col-end-5 p-4 rounded-xl my-4 ml-auto shadow-md">
-          <h3 class="font-semibold text-lg mb-1"> {{ section.title }} </h3>
-          <p class="leading-tight text-justify">
-            <ul>
-              <li v-for="element in section.description" :key="element">
-                {{ element }}
-              </li>
-            </ul>
-          </p>
-        </div>
-        <div v-if="index%2==0"
-          class="col-start-5 col-end-6 md:mx-auto relative mr-10">
-          <div class="h-full w-6 flex items-center justify-center">
-            <div class="h-full w-1 bg-red-600 pointer-events-none"></div>
+  <div class="bg-[#0b0a0f] text-white">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:grid grid-cols-9 mx-auto text-white">
+        <div v-for="(section, index) in sections" :key="index"
+          class="flex md:contents"
+          :class="{ 'flex-row-reverse': index%2==0 }">
+          <!-- left -->
+          <div v-if="index%2==0"
+            class="w-full col-start-1 col-end-5 my-3 ml-auto rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 transition duration-300 hover:border-cc-red/50 hover:bg-white/[0.06] md:text-right">
+            <h3 class="mb-3 text-lg font-semibold tracking-tight text-white"> {{ section.title }} </h3>
+            <p class="text-sm leading-relaxed text-white/65">
+              <ul class="space-y-1">
+                <li v-for="element in section.description" :key="element">
+                  {{ element }}
+                </li>
+              </ul>
+            </p>
           </div>
-          <div class="w-6 h-6 absolute top-1/2 -mt-3 rounded-full bg-red-600 shadow">
-            <div v-if="index==CCmarkerPos"
-              class="bg-white h-6 w-6 rounded-full shadow flex items-center justify-center ">
-              <img src="/src/assets/figma/CCLogoSmallInvert.png" alt="check">
+          <div v-if="index%2==0"
+            class="col-start-5 col-end-6 md:mx-auto relative mr-4 sm:mr-8 shrink-0">
+            <div class="h-full w-6 flex items-center justify-center">
+              <div class="h-full w-px bg-white/15 pointer-events-none"></div>
+            </div>
+            <div class="w-6 h-6 absolute top-1/2 -mt-3 rounded-full bg-cc-red ring-4 ring-[#0b0a0f]">
+              <div v-if="index==CCmarkerPos"
+                class="bg-cc-yellow h-6 w-6 rounded-full ring-2 ring-cc-yellow/40 ring-offset-2 ring-offset-[#0b0a0f] flex items-center justify-center p-1">
+                <img src="/src/assets/figma/CCLogoSmallInvert.png" alt="check">
+              </div>
             </div>
           </div>
-        </div>
-        <!-- right -->
-        <div v-if="index%2==1"
-          class="col-start-5 col-end-6 mr-10 md:mx-auto relative">
-          <div class="h-full w-6 flex items-center justify-center">
-            <div class="h-full w-1 bg-red-600 pointer-events-none"></div>
-          </div>
-          <div class="w-6 h-6 absolute top-1/2 -mt-3 rounded-full bg-red-600 shadow">
-            <div v-if="index==CCmarkerPos"
-              class="bg-white h-6 w-6 rounded-full shadow flex items-center justify-center ">
-              <img src="/src/assets/figma/CCLogoSmallInvert.png" alt="check">
+          <!-- right -->
+          <div v-if="index%2==1"
+            class="col-start-5 col-end-6 mr-4 sm:mr-8 md:mx-auto relative shrink-0">
+            <div class="h-full w-6 flex items-center justify-center">
+              <div class="h-full w-px bg-white/15 pointer-events-none"></div>
+            </div>
+            <div class="w-6 h-6 absolute top-1/2 -mt-3 rounded-full bg-cc-red ring-4 ring-[#0b0a0f]">
+              <div v-if="index==CCmarkerPos"
+                class="bg-cc-yellow h-6 w-6 rounded-full ring-2 ring-cc-yellow/40 ring-offset-2 ring-offset-[#0b0a0f] flex items-center justify-center p-1">
+                <img src="/src/assets/figma/CCLogoSmallInvert.png" alt="check">
+              </div>
             </div>
           </div>
-        </div>
-        <div v-if="index%2==1"
-          class="bg-red-600 col-start-6 col-end-10 p-4 rounded-xl my-4 mr-auto shadow-md">
-          <h3 class="font-semibold text-lg mb-1">{{ section.title }}</h3>
-          <p class="leading-tight text-justify">
-            <ul>
-              <li v-for="element in section.description" :key="element">
-                {{ element }}
-              </li>
-            </ul>
-          </p>
+          <div v-if="index%2==1"
+            class="w-full col-start-6 col-end-10 my-3 mr-auto rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 transition duration-300 hover:border-cc-red/50 hover:bg-white/[0.06]">
+            <h3 class="mb-3 text-lg font-semibold tracking-tight text-white">{{ section.title }}</h3>
+            <p class="text-sm leading-relaxed text-white/65">
+              <ul class="space-y-1">
+                <li v-for="element in section.description" :key="element">
+                  {{ element }}
+                </li>
+              </ul>
+            </p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="h-12 bg-red-600">
+    <div class="h-px bg-white/5">
     </div>
   </div>
 </template>

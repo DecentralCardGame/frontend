@@ -1,23 +1,30 @@
 <template>
-  <div class="flex justify-center text-center flex-col m-16 uppercase text-xl text-white">
-    <img
-      :src="logo"
-      alt="logo"
-      class="mx-auto w-72"
-    >
-    <br>
-    <p>
-      As a DAO, we are encouraging decentralized contributions to <br>
-      the project. Join the Project by contacting us on Discord.<br>
-      <b> Our Community Contributors </b>
-    </p>
-    <br>
-    <p
-      v-for="name in names"
-      :key="name"
-    >
-      {{ name }}
-    </p>
+  <div class="bg-[#0b0a0f] text-white">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="mx-auto flex max-w-5xl flex-col justify-center text-center">
+        <img
+          :src="logo"
+          alt="logo"
+          class="mx-auto w-56 sm:w-72"
+        >
+        <br>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-white/70 [&>b]:mt-12 [&>b]:block [&>b]:text-xs [&>b]:font-semibold [&>b]:uppercase [&>b]:tracking-[0.2em] [&>b]:text-cc-yellow [&>br:nth-of-type(2)]:hidden">
+          As a DAO, we are encouraging decentralized contributions to <br>
+          the project. Join the Project by contacting us on Discord.<br>
+          <b> Our Community Contributors </b>
+        </p>
+        <br>
+        <div class="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <p
+            v-for="name in names"
+            :key="name"
+            class="rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-white/80 transition hover:border-cc-yellow/40 hover:text-white"
+          >
+            {{ name }}
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">

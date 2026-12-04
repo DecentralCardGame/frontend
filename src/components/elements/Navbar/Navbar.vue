@@ -1,7 +1,7 @@
 <template>
   <div
-    class="flex flex-row uppercase text-lg max-md:flex-col"
-    :class="[getBgColor(type), getTextColor(type), ...props.class]"
+    class="flex flex-row flex-wrap gap-1 border-y border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-white max-md:flex-col"
+    :class="[...props.class]"
   >
     <template
       v-for="elem in elems"
@@ -12,7 +12,7 @@
         :active-class="elemActiveClass"
         :class="elemClass"
         :to="elem.routeName"
-        class="hover:underline"
+        class="rounded-full font-medium text-white/60 transition hover:bg-white/5 hover:text-white"
       >
         {{ elem.display }}
       </router-link>
@@ -36,8 +36,8 @@ const props = withDefaults(
   }>(),
   {
     class: () => ["justify-center"],
-    elemClass: "px-10 py-7",
-    elemActiveClass: "font-bold",
+    elemClass: "px-4 py-2",
+    elemActiveClass: "!text-white bg-white/10",
     type: Color.RED,
   },
 );
