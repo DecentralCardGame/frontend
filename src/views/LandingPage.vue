@@ -103,23 +103,27 @@
             v-for="pillar in pillars"
             :key="pillar.heading"
             :to="pillar.route ? { name: pillar.route } : undefined"
-            class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:-translate-y-1 hover:border-cc-yellow/40 hover:bg-white/[0.06]"
+            class="group relative flex flex-col items-center text-center transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cc-yellow"
           >
-            <div class="relative mx-auto h-56 w-full">
+            <div class="relative mx-auto w-full max-w-72">
               <div
                 class="absolute inset-0 m-auto h-40 w-28 rounded-full bg-cc-yellow/0 blur-2xl transition duration-500 group-hover:bg-cc-yellow/30"
               />
               <img
                 alt=""
                 aria-hidden="true"
-                :src="pillar.cardBack"
-                class="relative mx-auto h-full object-contain transition duration-500 group-hover:scale-105 group-hover:-rotate-2"
+                :src="pillar.image"
+                width="616"
+                height="920"
+                loading="lazy"
+                decoding="async"
+                class="relative block w-full h-auto object-contain drop-shadow-2xl transition duration-500 group-hover:scale-[1.02]"
               >
             </div>
-            <h3 class="mt-6 text-xl font-bold tracking-wide">
+            <h3 class="sr-only">
               {{ pillar.heading }}
             </h3>
-            <p class="mt-1 text-sm text-white/55">
+            <p class="sr-only">
               {{ pillar.text }}
             </p>
             <span
@@ -176,7 +180,11 @@
                 class="absolute inset-8 -z-10 rounded-full bg-cc-yellow/20 blur-3xl"
               />
               <img
-                alt="A fan of Crowd Control cards"
+                alt="Pond of Awakening, Night Fairy, Bio-Mechanical Colossus, Perpetuum Mobile and Fire Nova"
+                width="1800"
+                height="1220"
+                loading="lazy"
+                decoding="async"
                 :src="multiCards"
                 class="mx-auto w-full max-w-xl object-contain drop-shadow-2xl transition duration-700 hover:scale-[1.03] hover:-rotate-1"
               >
@@ -264,11 +272,11 @@
 
 <script setup lang="ts">
 import gameBoard from "@/assets/figma/GameBoard.png";
-import cardBack1 from "@/assets/figma/Cardbacks/1.png";
-import cardBack2 from "@/assets/figma/Cardbacks/2.png";
-import cardBack3 from "@/assets/figma/Cardbacks/3.png";
-import cardBack4 from "@/assets/figma/Cardbacks/4.png";
-import multiCards from "@/assets/figma/Multicards.png";
+import createCard from "@/assets/figma/FeatureCreate.webp";
+import playCard from "@/assets/figma/FeaturePlay.webp";
+import voteCard from "@/assets/figma/FeatureVote.webp";
+import ownCard from "@/assets/figma/FeatureOwn.webp";
+import multiCards from "@/assets/figma/MulticardsCurrent.webp";
 import logoBig from "@/assets/figma/LogoBig.png";
 import icfLogo from "@/assets/figma/PresentationLogos/ICF.png";
 import gonftLogo from "@/assets/figma/PresentationLogos/GoNFTs.png";
@@ -289,7 +297,7 @@ const partnerLogos = [
 ];
 
 type Pillar = {
-  cardBack: string;
+  image: string;
   heading: string;
   text: string;
   route?: string;
@@ -298,20 +306,20 @@ type Pillar = {
 
 const pillars: Pillar[] = [
   {
-    cardBack: cardBack1,
+    image: createCard,
     heading: "Create",
-    text: "Assets, games, worlds",
+    text: "Design your own cards. Bring your ideas to life.",
     route: "CardCreator",
     cta: "Start creating",
   },
   {
-    cardBack: cardBack2,
+    image: playCard,
     heading: "Play",
-    text: "Games, characters, stories",
+    text: "Build your deck. Unleash your combos.",
     route: "Download",
     cta: "Get the client",
   },
-  { cardBack: cardBack3, heading: "Vote", text: "Balance, decide, govern" },
-  { cardBack: cardBack4, heading: "Own", text: "Earn, collect, trade" },
+  { image: voteCard, heading: "Vote", text: "Shape the balance. Decide what comes next." },
+  { image: ownCard, heading: "Own", text: "Build your collection. Keep it. Trade it." },
 ];
 </script>
