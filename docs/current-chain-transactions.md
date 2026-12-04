@@ -1,8 +1,34 @@
 # Current-chain transaction compatibility
 
 The explicit `VITE_APP_DEVELOPMENT_CHAIN_API=true` switch enables both REST adaptation
-and the current transaction path. `.env.development` selects lxgr/cardtestnet-14;
-production retains its legacy SDK and message names. This is not a chain upgrade.
+and the current transaction path. `.env.development` selects lxgr/cardtestnet-14.
+`.env.production` temporarily selects the same chain while the independent mainchain
+restart is prepared. This is a frontend connection change, not a chain upgrade.
+
+## Temporary production routing
+
+Production uses REST `https://lxgr.xyz:1318`, RPC `https://lxgr.xyz:26658`, faucet
+`https://lxgr.xyz:4501/claimTokens`, chain ID `cardtestnet-14` and the explicit current-API
+flag. Fallback URLs point to that same chain, never the old mainchain: failing over
+between independent ledgers would mix incompatible card/account state. There is no
+independent fallback node during this temporary period.
+
+Vite embeds these settings at build time. Rebuild and deploy the production frontend;
+merging PR356 alone does not switch an existing deployed bundle. Hosting environment
+variables override checked-in env files, so verify the browser's actual requests after
+deployment. Previously loaded tabs need a reload. Existing mainchain assets and balances
+are not migrated by this switch; the website now displays the lxgr ledger.
+
+The original mainchain configuration remains unchanged in `.env`, and the legacy SDK
+path is retained. An emergency build with `vite build --mode legacy` selects that old
+configuration, provided hosting overrides are absent. This is only an old-chain rollback,
+not the configuration for the upcoming chain.
+
+After the independent mainchain starts, update `.env.production` with its verified REST,
+RPC, faucet, fallback endpoints and actual new chain ID. Keep the current-API flag enabled
+if that chain uses the current protocol. Do not blindly restore `cardtestnet-13` or disable
+the adapter. Verify RPC chain ID, gallery/detail reads and owner-controlled wallet signing
+before deploying that switch. Never reuse lxgr as a fallback for the independent chain.
 
 ## Protocol source
 
@@ -36,13 +62,13 @@ Notable differences:
   signature request. If the artwork message fails, the content update rolls back too.
   Repeated clicks are blocked while a submission is pending; designated artists still
   receive content-only updates. This batching also retains the legacy message types
-  when the production client is selected.
+  when the legacy client is selected.
 - Transaction confirmation is separated from completion/UI callbacks. A UI refresh
   exception after code 0 is reported as a refresh issue, never as an update failure.
   Wallet browser-extension errors (including sidePanel user-gesture restrictions)
   cannot be bypassed by the website; batching avoids an automatic second prompt.
 
-CosmJS 0.39.0 is installed under `*-current` aliases so the legacy production imports
+CosmJS 0.39.0 is installed under `*-current` aliases so the legacy client imports
 remain at their existing versions. Current-chain signing requires an offline direct
 signer, matches creator to an account supplied by that signer, checks the RPC chain ID
 before signing and disconnects the temporary client afterwards. Amino-only wallets are
