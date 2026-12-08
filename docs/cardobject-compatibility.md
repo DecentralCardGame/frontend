@@ -25,8 +25,8 @@ For the Cardchain development API, set `VITE_APP_DEVELOPMENT_CHAIN_API=true` tog
 the intended chain ID and REST/RPC endpoints in the appropriate Vite environment. Without
 that explicit flag, neither the REST nor the transaction adapter is installed. The current
 transaction adapter uses the actual current protobuf definitions and a separately aliased
-CosmJS client; the legacy client remains available for rollback. Production temporarily
-selects lxgr through `.env.production`. See
+CosmJS client; the legacy client remains available for rollback. Production selects
+cardtestnet-15 through `.env.production`. See
 `current-chain-transactions.md` for supported methods, signing tests and limitations.
 
 The gallery listens for captured scroll events from its overflow panel and checks the panel's

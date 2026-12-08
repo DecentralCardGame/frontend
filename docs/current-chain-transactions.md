@@ -2,33 +2,29 @@
 
 The explicit `VITE_APP_DEVELOPMENT_CHAIN_API=true` switch enables both REST adaptation
 and the current transaction path. `.env.development` selects lxgr/cardtestnet-14.
-`.env.production` temporarily selects the same chain while the independent mainchain
-restart is prepared. This is a frontend connection change, not a chain upgrade.
+`.env.production` selects the independent `cardtestnet-15` chain.
 
-## Temporary production routing
+## Production routing
 
-Production uses REST `https://lxgr.xyz:1318`, RPC `https://lxgr.xyz:26658`, faucet
-`https://lxgr.xyz:4501/claimTokens`, chain ID `cardtestnet-14` and the explicit current-API
-flag. Fallback URLs point to that same chain, never the old mainchain: failing over
-between independent ledgers would mix incompatible card/account state. There is no
-independent fallback node during this temporary period.
+Production uses REST `https://cardchain.crowdcontrol.network/cosmos/`, RPC
+`https://cardchain.crowdcontrol.network/tendermint/`, faucet
+`https://cardchain.crowdcontrol.network/faucet/claimTokens`, chain ID `cardtestnet-15` and
+the explicit current-API flag. The megasrv full node behind these paths follows the
+cardtestnet-15 bootstrap validator. Fallback URLs point to that same chain, never lxgr or
+an older mainchain: failing over between independent ledgers would mix incompatible
+card/account state.
 
-Vite embeds these settings at build time. Rebuild and deploy the production frontend;
-merging PR356 alone does not switch an existing deployed bundle. Hosting environment
-variables override checked-in env files, so verify the browser's actual requests after
-deployment. Previously loaded tabs need a reload. Existing mainchain assets and balances
-are not migrated by this switch; the website now displays the lxgr ledger.
+Vite embeds these settings at build time. Rebuild and deploy the production frontend.
+Hosting environment variables override checked-in env files, so verify the browser's
+actual requests after deployment. Previously loaded tabs need a reload.
 
 The original mainchain configuration remains unchanged in `.env`, and the legacy SDK
 path is retained. An emergency build with `vite build --mode legacy` selects that old
 configuration, provided hosting overrides are absent. This is only an old-chain rollback,
 not the configuration for the upcoming chain.
 
-After the independent mainchain starts, update `.env.production` with its verified REST,
-RPC, faucet, fallback endpoints and actual new chain ID. Keep the current-API flag enabled
-if that chain uses the current protocol. Do not blindly restore `cardtestnet-13` or disable
-the adapter. Verify RPC chain ID, gallery/detail reads and owner-controlled wallet signing
-before deploying that switch. Never reuse lxgr as a fallback for the independent chain.
+Do not blindly restore `cardtestnet-13` or disable the adapter. Never reuse lxgr as a
+fallback for cardtestnet-15.
 
 ## Protocol source
 
