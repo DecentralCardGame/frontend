@@ -9,11 +9,14 @@ const path = require('node:path');
   assert.equal(development.VITE_APP_CHAIN_ID, 'cardtestnet-14');
   assert.equal(development.VITE_APP_DEVELOPMENT_CHAIN_API, 'true');
   const production = loadEnv('production', root);
-  assert.equal(production.VITE_API_COSMOS, development.VITE_API_COSMOS);
-  assert.equal(production.VITE_WS_TENDERMINT, development.VITE_WS_TENDERMINT);
-  assert.equal(production.VITE_APP_FAUCET, development.VITE_APP_FAUCET);
-  assert.equal(production.VITE_APP_CHAIN_ID, development.VITE_APP_CHAIN_ID);
+  assert.equal(production.VITE_API_COSMOS, 'https://cardchain.crowdcontrol.network/cosmos/');
+  assert.equal(production.VITE_WS_TENDERMINT, 'https://cardchain.crowdcontrol.network/tendermint/');
+  assert.equal(production.VITE_APP_FAUCET, 'https://cardchain.crowdcontrol.network/faucet/claimTokens');
+  assert.equal(production.VITE_APP_CHAIN_ID, 'cardtestnet-15');
   assert.equal(production.VITE_APP_DEVELOPMENT_CHAIN_API, 'true');
+  for (const key of ['VITE_API_COSMOS', 'VITE_WS_TENDERMINT', 'VITE_APP_FAUCET', 'VITE_API_COSMOS_FALLBACK', 'VITE_WS_TENDERMINT_FALLBACK', 'VITE_APP_FAUCET_FALLBACK']) {
+    assert.doesNotMatch(production[key], /lxgr/, `${key} must not reach the independent lxgr ledger`);
+  }
   assert.equal(production.VITE_API_COSMOS_FALLBACK, production.VITE_API_COSMOS);
   assert.equal(production.VITE_WS_TENDERMINT_FALLBACK, production.VITE_WS_TENDERMINT);
   assert.equal(production.VITE_APP_FAUCET_FALLBACK, production.VITE_APP_FAUCET);
@@ -22,5 +25,5 @@ const path = require('node:path');
   assert.equal(legacy.VITE_WS_TENDERMINT, 'https://cardchain.crowdcontrol.network/tendermint/');
   assert.equal(legacy.VITE_APP_CHAIN_ID, 'cardtestnet-13');
   assert.notEqual(legacy.VITE_APP_DEVELOPMENT_CHAIN_API, 'true');
-  console.log('PASS: production temporarily selects lxgr with current adapters and same-chain fallbacks; legacy configuration remains available.');
+  console.log('PASS: production selects cardtestnet-15 with current adapters and same-chain fallbacks; development stays on lxgr; legacy configuration remains available.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
