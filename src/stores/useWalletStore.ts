@@ -1,6 +1,8 @@
 import CryptoJS from "crypto-js";
 import { defineStore } from "pinia";
 import { useClient } from "@/composables/useClient";
+import { env } from "@/env";
+import { cardchainKeplrChainInfo } from "@/utils/keplrChainInfo";
 import type { Wallet, Nullable, EncodedWallet } from "@/utils/interfaces";
 
 export const useWalletStore = defineStore("wallet", {
@@ -73,7 +75,7 @@ export const useWalletStore = defineStore("wallet", {
           pathIncrement: null,
           accounts: [],
         };
-        await client.useKeplr();
+        await client.useKeplr(cardchainKeplrChainInfo(env));
         const [account] = await client.signer.getAccounts();
         wallet.accounts.push({ address: account.address, pathIncrement: null });
 

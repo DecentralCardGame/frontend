@@ -29,6 +29,7 @@ jobs:
     - run: npm i
     - run: node scripts/test-keyword-icons.cjs
     - run: node scripts/test-chain-environments.cjs
+    - run: node scripts/test-keplr-chain-info.cjs
     - run: node scripts/test-cardobject-compat.cjs
     - run: node scripts/test-current-transactions.cjs
     - run: node scripts/test-transaction-client-isolation.cjs
