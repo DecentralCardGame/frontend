@@ -6,6 +6,7 @@ import {useNotifications} from "@/def-composables/useNotifications";
 import type {Key} from "@keplr-wallet/types";
 import {useQuery} from "@/def-composables/useQuery";
 import { Client } from "decentralcardgame-cardchain-client-ts";
+import { cardchainKeplrChainInfo } from "@/utils/keplrChainInfo";
 import { ref } from "vue";
 import {useLoggedIn} from "@/def-composables/useLoggedIn";
 
@@ -40,7 +41,7 @@ const useLoginInstance = () => {
   const signUpRequired = async () => {
     if (isKeplrAvailable.value) {
       const client = new Client(env);
-      await client.useKeplr();
+      await client.useKeplr(cardchainKeplrChainInfo(env));
       const [account] = await client.signer!.getAccounts()
       try {
         await queryQUser(account.address)
